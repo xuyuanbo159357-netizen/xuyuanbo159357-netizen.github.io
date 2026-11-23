@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="OxfordAQA 9630 U1–U4 中英文物理知识库" name="description"/><title>不确定度与传播规则 / Uncertainty and propagation · OxfordAQA Physics</title><link href="/assets/site.css" rel="stylesheet"/><script defer="" src="/assets/app.js?v=u1-u4-20261117-subpart-knowledge-index"></script><link href="/knowledge-bridge.css" rel="stylesheet"/><script defer="" src="/knowledge-bridge.js"></script></head><body class="physics-knowledge"><header><button aria-label="展开目录" id="menu">☰</button><a class="brand" href="/">OxfordAQA <b>PHYSICS</b><small>9630 · U1–U4</small></a><nav><a href="/#/home">学习首页</a><a href="/knowledge.html">知识库</a><a href="/exam-analysis.html">考试分析总览</a><a href="/practice.html">真题演练</a><a href="/#/home">测试与组卷</a><a class="studio-account" href="https://oxfordaqa-physics-studio.vercel.app/#/profile">我的账号</a><button id="search-open">搜索 / Search <kbd>/</kbd></button></nav></header><aside id="sidebar"><label class="nav-label">CONTENTS / 知识目录</label><div id="navigation">目录加载中…</div><footer>中英文物理知识库<br/>更新 · 2026-10-21<br/><span>3,978 篇笔记 · 12 张谱系图</span></footer></aside><main><div class="breadcrumb">U1/02 知识节点/3.1 测量与误差</div><h1 id="h-8d526f87690a367d44">不确定度与传播规则 / Uncertainty and propagation</h1>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="OxfordAQA 9630 U1–U4 中英文物理知识库" name="description"/><title>不确定度与传播规则 / Uncertainty and propagation · OxfordAQA Physics</title><link href="/assets/site.css?v=u1-u4-20261123-knowledge-teaching-order" rel="stylesheet"/><script defer="" src="/assets/app.js?v=u1-u4-20261123-knowledge-teaching-order"></script><link href="/knowledge-bridge.css" rel="stylesheet"/><script defer="" src="/knowledge-bridge.js"></script></head><body class="physics-knowledge"><header><button aria-label="展开目录" id="menu">☰</button><a class="brand" href="/">OxfordAQA <b>PHYSICS</b><small>9630 · U1–U4</small></a><nav><a href="/#/home">学习首页</a><a href="/knowledge.html">知识库</a><a href="/exam-analysis.html">考试分析总览</a><a href="/practice.html">真题演练</a><a href="/#/home">测试与组卷</a><a class="studio-account" href="https://oxfordaqa-physics-studio.vercel.app/#/profile">我的账号</a><button id="search-open">搜索 / Search <kbd>/</kbd></button></nav></header><aside id="sidebar"><label class="nav-label">CONTENTS / 知识目录</label><div id="navigation">目录加载中…</div><footer>中英文物理知识库<br/>更新 · 2026-10-21<br/><span>3,978 篇笔记 · 12 张谱系图</span></footer></aside><main><div class="breadcrumb">U1/02 知识节点/3.1 测量与误差</div><h1 id="h-8d526f87690a367d44">不确定度与传播规则 / Uncertainty and propagation</h1>
+<p><strong>从这里理解 / Start here</strong></p>
+<p>同一个量重复测量可能得到略有差别的读数。先用一个代表值和读数范围描述测量，再比较不确定度占测量值的比例，最后追踪它怎样影响计算结果。</p>
+<p>Repeat readings may differ slightly. Start with a representative value and an uncertainty range, compare the uncertainty with the size of the reading, then track how it affects the calculated result.</p>
 <details class="callout physics-relations"><summary>关系摘要</summary><div class="callout-body"><p><strong>不确定度与传播规则 / Uncertainty and propagation</strong></p>
 <p>加减加绝对不确定度，乘除加相对不确定度。Use absolute uncertainties for sums and relative uncertainties for products.</p>
 <p>考纲 / Specification：<a class="internal-link" href="/notes/c121509e7646ee8712.html">3.1.2 物理测量的局限 - Limitation of physical measurements</a></p>
@@ -29,6 +32,7 @@
 <li><a class="internal-link" href="/notes/83a4bc9ab47f7c2577.html#h-a46706364cf785ed92">1. 测量值与绝对不确定度 / Measured values and absolute uncertainty</a></li>
 <li><a class="internal-link" href="/notes/83a4bc9ab47f7c2577.html#h-78ccbdf7f90a80fa39">2. 相对与百分比不确定度 / Fractional and percentage uncertainty</a></li>
 <li><a class="internal-link" href="/notes/83a4bc9ab47f7c2577.html#h-5f45bc3d6550d5cb97">3. 不确定度传播与减小 / Propagating and reducing uncertainty</a></li>
+<li><a class="internal-link" href="/notes/83a4bc9ab47f7c2577.html#h-bfb799244c371dc34e">分步答题模型：由重复读数确定不确定度 / Step-by-step exam model</a></li>
 </ul>
 <h2 id="h-a46706364cf785ed92">1. 测量值与绝对不确定度 / Measured values and absolute uncertainty</h2>
 <h3 id="h-29c32609662d3d3201">1.1 关键概念与定义 / Key concepts and definitions</h3>
@@ -42,6 +46,9 @@
 <p><strong>中:</strong> 绝对不确定度用与被测量相同的单位表示。</p>
 <p><strong>依据 / Evidence:</strong> <a class="internal-link" href="/media/4597a1dde4e4c908b8.pdf#page=10">PH01 202001 Q08.1 · MS p10（相关计算或应用）</a></p>
 <p><strong>Formula / 公式</strong></p>
+<p><strong>物理规律与含义 / Law and meaning</strong></p>
+<p>测量结果由中心值及绝对不确定度共同表示，给出预期真值所在的范围。</p>
+<p>A measured result combines a central value and an absolute uncertainty to express the expected range of the true value.</p>
 <div class="math block">
 \[\Large\displaystyle x\pm\Delta x\]
 </div>
@@ -67,9 +74,6 @@
 </tr>
 </tbody>
 </table>
-<p><strong>物理规律与含义 / Law and meaning</strong></p>
-<p>测量结果由中心值及绝对不确定度共同表示，给出预期真值所在的范围。</p>
-<p>A measured result combines a central value and an absolute uncertainty to express the expected range of the true value.</p>
 <h3 id="h-d6602f126f3a77034f">1.3 内容解析与细节 / Explanation and details</h3>
 <h4 id="h-d28afe2b8635ecfbe4">物理量辨析 / Quantity distinctions</h4>
 <p>测量结果写成 <span class="math inline">\(x\pm\Delta x\)</span>，<span class="math inline">\(\Delta x\)</span> 是绝对不确定度，单位与 <span class="math inline">\(x\)</span> 相同。Absolute uncertainty has the same unit as the value.</p>
@@ -85,6 +89,9 @@
 <p><strong>EN:</strong> Fractional uncertainty is the absolute uncertainty divided by the magnitude of the measured value.</p>
 <p><strong>中:</strong> 相对不确定度为绝对不确定度除以测量值的绝对值。</p>
 <p><strong>Formula / 公式</strong></p>
+<p><strong>物理规律与含义 / Law and meaning</strong></p>
+<p>相对不确定度比较绝对不确定度与测量值大小，便于比较不同大小的测量。</p>
+<p>Fractional uncertainty compares absolute uncertainty with the measured magnitude, allowing measurements of different sizes to be compared.</p>
 <div class="math block">
 \[\Large\displaystyle u_{\mathrm{frac}}=\frac{\Delta x}{|x|}\]
 </div>
@@ -115,9 +122,6 @@
 </tr>
 </tbody>
 </table>
-<p><strong>物理规律与含义 / Law and meaning</strong></p>
-<p>相对不确定度比较绝对不确定度与测量值大小，便于比较不同大小的测量。</p>
-<p>Fractional uncertainty compares absolute uncertainty with the measured magnitude, allowing measurements of different sizes to be compared.</p>
 <p><strong>适用条件 / Conditions</strong></p>
 <p>测量值非零。</p>
 <p>The measured value must be non-zero.</p>
@@ -127,6 +131,9 @@
 <p><strong>中:</strong> 百分比不确定度是以百分数表示的相对不确定度。</p>
 <p><strong>依据 / Evidence:</strong> <a class="internal-link" href="/media/1eeb62cfc999d4f02b.pdf#page=19">PH01 202601 Q10.1 · MS p19（相关计算或应用）</a></p>
 <p><strong>Formula / 公式</strong></p>
+<p><strong>物理规律与含义 / Law and meaning</strong></p>
+<p>百分比不确定度是相对不确定度乘以百分之百，表示不确定度占测量值的百分比。</p>
+<p>Percentage uncertainty is fractional uncertainty multiplied by one hundred percent.</p>
 <div class="math block">
 \[\Large\displaystyle u_{\%}=\frac{\Delta x}{|x|}\times100\%\]
 </div>
@@ -157,14 +164,16 @@
 </tr>
 </tbody>
 </table>
-<p><strong>物理规律与含义 / Law and meaning</strong></p>
-<p>百分比不确定度是相对不确定度乘以百分之百，表示不确定度占测量值的百分比。</p>
-<p>Percentage uncertainty is fractional uncertainty multiplied by one hundred percent.</p>
 <p><strong>适用条件 / Conditions</strong></p>
 <p>测量值非零。</p>
 <p>The measured value must be non-zero.</p>
 <h2 id="h-5f45bc3d6550d5cb97">3. 不确定度传播与减小 / Propagating and reducing uncertainty</h2>
+<p>同样是有不确定度的两次长度读数，相减得到的是伸长，相乘得到的是面积。不确定度要跟着运算走，先判断结果由哪些输入量算出，再选择合成规则。</p>
+<p>Subtracting two uncertain lengths gives an extension, while multiplying two lengths gives an area. Choose an uncertainty rule after identifying how the inputs enter the calculation.</p>
 <h3 id="h-4884a3b9d177b877a8">3.1 公式与物理规律 / Formulae and physical laws</h3>
+<p><strong>物理规律与含义 / Law and meaning</strong></p>
+<p>当结果由两个独立测量量相加或相减得到时，本课程的最大不确定度估计把绝对不确定度相加。</p>
+<p>For a sum or difference, the course’s maximum-uncertainty estimate adds the absolute uncertainties.</p>
 <div class="math block">
 \[\Large\displaystyle \Delta z=\Delta x+\Delta y\]
 </div>
@@ -195,12 +204,12 @@
 </tr>
 </tbody>
 </table>
-<p><strong>物理规律与含义 / Law and meaning</strong></p>
-<p>当结果由两个独立测量量相加或相减得到时，本课程的最大不确定度估计把绝对不确定度相加。</p>
-<p>For a sum or difference, the course’s maximum-uncertainty estimate adds the absolute uncertainties.</p>
 <p><strong>适用条件 / Conditions</strong></p>
 <p>适用于 z=x+y 或 z=x−y；三者单位一致。这里使用最大不确定度估计。</p>
 <p>Use for z=x+y or z=x−y, with matching units, using a maximum-uncertainty estimate.</p>
+<p><strong>物理规律与含义 / Law and meaning</strong></p>
+<p>乘积或商的最大相对不确定度按各量相对不确定度相加。</p>
+<p>For a product or quotient, add fractional uncertainties to estimate maximum fractional uncertainty.</p>
 <div class="math block">
 \[\Large\displaystyle \frac{\Delta z}{|z|}=\frac{\Delta x}{|x|}+\frac{\Delta y}{|y|}\]
 </div>
@@ -246,12 +255,12 @@
 </tr>
 </tbody>
 </table>
-<p><strong>物理规律与含义 / Law and meaning</strong></p>
-<p>乘积或商的最大相对不确定度按各量相对不确定度相加。</p>
-<p>For a product or quotient, add fractional uncertainties to estimate maximum fractional uncertainty.</p>
 <p><strong>适用条件 / Conditions</strong></p>
 <p>适用于 z=xy 或 z=x/y，分母及所取相对不确定度中的数值非零。</p>
 <p>Use for z=xy or z=x/y, with non-zero denominators and measured magnitudes.</p>
+<p><strong>物理规律与含义 / Law and meaning</strong></p>
+<p>某量的幂的最大相对不确定度等于原量相对不确定度乘指数的绝对值。</p>
+<p>For a power, multiply fractional uncertainty by the absolute value of the exponent.</p>
 <div class="math block">
 \[\Large\displaystyle \frac{\Delta z}{|z|}=|n|\frac{\Delta x}{|x|}\]
 </div>
@@ -292,9 +301,6 @@
 </tr>
 </tbody>
 </table>
-<p><strong>物理规律与含义 / Law and meaning</strong></p>
-<p>某量的幂的最大相对不确定度等于原量相对不确定度乘指数的绝对值。</p>
-<p>For a power, multiply fractional uncertainty by the absolute value of the exponent.</p>
 <p><strong>适用条件 / Conditions</strong></p>
 <p>适用于 z=xⁿ，小不确定度的一阶估计。</p>
 <p>Use for z=xⁿ as a first-order estimate for small uncertainties.</p>
@@ -383,6 +389,239 @@
 </tbody>
 </table>
 <p>以上采用本课程的最大估计规则。These are the course’s maximum uncertainty estimates. 如 <span class="math inline">\(E=FL/(A\Delta L)\)</span>，分别相加各因素的百分比不确定度；若 <span class="math inline">\(A\propto d^2\)</span>，直径的不确定度贡献乘2。The diameter contribution doubles because area depends on <span class="math inline">\(d^2\)</span>.</p>
+<h3 id="h-bfb799244c371dc34e">3.3 通用答题模型：由重复测量确定最终结果的不确定度 / General model: uncertainty from repeated measurements</h3>
+<p><strong>适用题型 / When to use：</strong> 题目要求说明怎样利用重复测量，确定直接测量量或计算结果的绝对不确定度。依据 PH04 202506 Q05.3 整理；图中本题为“任选四点，共 4 分”，下列完整流程用于通用答题，不代表所有题目都按同一分值评分。</p>
+<p>Use this model when asked how repeated measurements determine the absolute uncertainty in a measured or calculated quantity. It is based on PH04 202506 Q05.3, which awards four marks for any four listed points. The full method below is a reusable approach, not a universal mark allocation.</p>
+<h4 id="h-ed8eb43be76f33bc6f">方法一：重复读数 → 半极差 → 百分比合成 → 绝对不确定度 / Method 1: repeats → half-range → percentage propagation → absolute uncertainty</h4>
+<h5 id="h-024a4199dfca2f4f15">第一步：重复测量，检查异常值，求平均 / Step 1: repeat, check anomalies and calculate the mean</h5>
+<p>在<strong style="color:#c62828;">相同条件下多次重复测量 / take several repeat readings under the same conditions</strong>。检查明显偏离其他读数的数据，复查或重测；有合理依据时<strong style="color:#c62828;">剔除异常结果 / reject anomalous results</strong>，再用保留的数据<strong style="color:#c62828;">求平均值 / calculate the mean</strong>。不能仅因结果不符合预期就删除。</p>
+<p><strong style="color:#c62828;">Take several repeat readings under the same conditions</strong>. Investigate unusually different readings and repeat them where possible. <strong style="color:#c62828;">Reject anomalous results</strong> when justified, then <strong style="color:#c62828;">calculate the mean</strong> of the retained readings. Do not reject a result simply because it disagrees with an expected value.</p>
+<div class="math block">
+\[\Large\displaystyle \bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i\]
+</div>
+<p><strong>符号对应表 / Symbols and units</strong></p>
+<table>
+<thead>
+<tr>
+<th>符号 / Symbol</th>
+<th>含义 / Meaning</th>
+<th>单位 / Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\bar{x}\)</span></td>
+<td>保留读数的平均值 / mean of retained readings</td>
+<td>与 <span class="math inline">\(x\)</span> 相同 / same as <span class="math inline">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(x_i\)</span></td>
+<td>第 <span class="math inline">\(i\)</span> 个保留读数 / retained reading number <span class="math inline">\(i\)</span></td>
+<td>被测量的单位 / unit of the measured quantity</td>
+</tr>
+<tr>
+<td><span class="math inline">\(n\)</span></td>
+<td>保留读数的个数 / number of retained readings</td>
+<td>无量纲 / dimensionless</td>
+</tr>
+<tr>
+<td><span class="math inline">\(i\)</span></td>
+<td>读数编号；求和号表示把这些读数相加 / reading index; the summation adds the readings</td>
+<td>无量纲 / dimensionless</td>
+</tr>
+</tbody>
+</table>
+<p><strong>含义 / Meaning：</strong> 平均值作为这组重复读数的代表值；后面计算百分比不确定度时应说明使用平均值。 / The mean represents the repeated measurements and should be identified as the value used in the percentage calculation.</p>
+<h5 id="h-a9c6390e082709000f">第二步：用半极差估计绝对不确定度 / Step 2: estimate absolute uncertainty using half the range</h5>
+<p>用保留读数中的<strong style="color:#c62828;">最大值与最小值 / maximum and minimum readings</strong>求极差，再<strong style="color:#c62828;">除以 2，取半极差 / divide by two to obtain the half-range</strong>，作为重复读数散布对应的绝对不确定度估计。</p>
+<p>Find the <strong style="color:#c62828;">maximum and minimum retained readings</strong>. Subtract the minimum from the maximum and <strong style="color:#c62828;">divide by two to obtain the half-range</strong> as an estimate of the absolute uncertainty due to the spread of readings.</p>
+<div class="math block">
+\[\Large\displaystyle \Delta x=\frac{x_{\max}-x_{\min}}{2}\]
+</div>
+<p><strong>符号对应表 / Symbols and units</strong></p>
+<table>
+<thead>
+<tr>
+<th>符号 / Symbol</th>
+<th>含义 / Meaning</th>
+<th>单位 / Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\Delta x\)</span></td>
+<td>用半极差估计的绝对不确定度 / absolute uncertainty estimated from half the range</td>
+<td>与 <span class="math inline">\(x\)</span> 相同 / same as <span class="math inline">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(x_{\max}\)</span></td>
+<td>保留读数的最大值 / largest retained reading</td>
+<td>与 <span class="math inline">\(x\)</span> 相同 / same as <span class="math inline">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(x_{\min}\)</span></td>
+<td>保留读数的最小值 / smallest retained reading</td>
+<td>与 <span class="math inline">\(x\)</span> 相同 / same as <span class="math inline">\(x\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>条件与注意 / Conditions and caution：</strong> 这是本题接受的重复读数散布估计，不是所有实验唯一的不确定度模型。还应按题目要求考虑仪器分辨率、零点或校准问题；读数相同或半极差很小，不代表总不确定度为零。 / This is the spread estimate accepted in this question, not the only model for every experiment. Instrument resolution, zero and calibration effects must still be considered as required; identical readings do not imply zero total uncertainty.</p>
+<h5 id="h-03e6773ea0957ccabc">第三步：换算为百分比不确定度 / Step 3: convert to percentage uncertainty</h5>
+<p>将绝对不确定度<strong style="color:#c62828;">除以平均值的大小，再乘 100 / divide by the magnitude of the mean and multiply by 100</strong>。对每一个影响最终结果的测量量分别进行，例如高度和角度。</p>
+<p><strong style="color:#c62828;">Divide the absolute uncertainty by the magnitude of the mean and multiply by 100</strong>. Do this separately for each measured quantity that affects the result, such as height and angle.</p>
+<div class="math block">
+\[\Large\displaystyle p_x=\frac{\Delta x}{|\bar{x}|}\times100\]
+</div>
+<p><strong>符号对应表 / Symbols and units</strong></p>
+<table>
+<thead>
+<tr>
+<th>符号 / Symbol</th>
+<th>含义 / Meaning</th>
+<th>单位 / Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(p_x\)</span></td>
+<td>百分比不确定度的数值；例如 3% 对应 <span class="math inline">\(p_x=3\)</span> / numerical percentage uncertainty; 3 for 3%</td>
+<td>无量纲；结果写作 <span class="math inline">\(p_x\%\)</span> / dimensionless; report as <span class="math inline">\(p_x\%\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\Delta x\)</span></td>
+<td>绝对不确定度 / absolute uncertainty</td>
+<td>与 <span class="math inline">\(x\)</span> 相同 / same as <span class="math inline">\(x\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\bar{x}\)</span></td>
+<td>平均测量值，不能为零 / mean measured value, which must be non-zero</td>
+<td>与 <span class="math inline">\(x\)</span> 相同 / same as <span class="math inline">\(x\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>含义 / Meaning：</strong> 比较不确定度与测量值的相对大小。分子和分母必须使用同一单位；相对不确定度与百分比不确定度都可使用，但全过程要一致。 / This compares the uncertainty with the size of the measured value. Use matching units in the numerator and denominator. Fractional uncertainties are also acceptable if used consistently throughout.</p>
+<h5 id="h-603c0fb88484fc1486">第四步：按计算公式合成不确定度 / Step 4: combine uncertainties using the calculation equation</h5>
+<p>先写出所求量与测量量的关系，再<strong style="color:#c62828;">合成百分比不确定度 / combine percentage uncertainties</strong>。乘除时相加；有幂次时先乘幂次的绝对值；加减运算应先合成绝对不确定度。</p>
+<p>Write the equation linking the result to the measured quantities, then <strong style="color:#c62828;">combine percentage uncertainties</strong>. Add them for multiplication or division. Multiply each contribution by the absolute value of its power. For addition or subtraction, first combine absolute uncertainties instead.</p>
+<p>对于结果为两个量的幂的乘积、且比例常数无不确定度的情形，采用本课程的小不确定度最大估计规则： / For a result formed from powers of two measured quantities, with an exact proportionality constant, use the course's small-uncertainty maximum estimate:</p>
+<div class="math block">
+\[\Large\displaystyle p_z=|a|p_x+|b|p_y\]
+</div>
+<p><strong>符号对应表 / Symbols and units</strong></p>
+<table>
+<thead>
+<tr>
+<th>符号 / Symbol</th>
+<th>含义 / Meaning</th>
+<th>单位 / Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(p_z\)</span></td>
+<td>最终结果 <span class="math inline">\(z\)</span> 的百分比不确定度数值 / numerical percentage uncertainty in result <span class="math inline">\(z\)</span></td>
+<td>无量纲；报告时加 % / dimensionless; report with %</td>
+</tr>
+<tr>
+<td><span class="math inline">\(p_x,\ p_y\)</span></td>
+<td>测量量 <span class="math inline">\(x,\ y\)</span> 的百分比不确定度数值 / numerical percentage uncertainties in measurements <span class="math inline">\(x,\ y\)</span></td>
+<td>同上 / as above</td>
+</tr>
+<tr>
+<td><span class="math inline">\(a,\ b\)</span></td>
+<td>公式中 <span class="math inline">\(x,\ y\)</span> 各自的幂次；分母中的幂次为负 / powers of <span class="math inline">\(x,\ y\)</span>; denominator powers are negative</td>
+<td>无量纲 / dimensionless</td>
+</tr>
+<tr>
+<td><span class="math inline">\(z\)</span></td>
+<td>由这些测量量算出的结果 / calculated result</td>
+<td>由具体物理量决定 / depends on the result</td>
+</tr>
+</tbody>
+</table>
+<p><strong>规律与限制 / Meaning and limits：</strong> 分母量的不确定度也要加，不能相减；精确常数不额外贡献百分比不确定度。三角函数、差值作为分母或同一读数重复出现时，不能直接把所有字母的百分比相加，应先按实际公式及题设处理。 / A denominator's uncertainty is added, not subtracted. Exact constants add no percentage uncertainty. Do not blindly add percentages for trigonometric functions, a denominator formed from a difference, or repeated occurrences of the same reading; first analyse the actual equation and stated assumptions.</p>
+<h5 id="h-63bf8241901f9ad252">第五步：换回所求量的绝对不确定度并报告 / Step 5: convert back to absolute uncertainty and report</h5>
+<p>用最终结果的大小<strong style="color:#c62828;">乘合成的百分比，再除以 100 / multiply by the combined percentage and divide by 100</strong>，求得所求量的绝对不确定度。</p>
+<p><strong style="color:#c62828;">Multiply the magnitude of the result by the combined numerical percentage and divide by 100</strong> to obtain its absolute uncertainty.</p>
+<div class="math block">
+\[\Large\displaystyle \Delta z=|z_0|\frac{p_z}{100}\]
+</div>
+<p><strong>符号对应表 / Symbols and units</strong></p>
+<table>
+<thead>
+<tr>
+<th>符号 / Symbol</th>
+<th>含义 / Meaning</th>
+<th>单位 / Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\Delta z\)</span></td>
+<td>最终结果的绝对不确定度 / absolute uncertainty in the result</td>
+<td>与 <span class="math inline">\(z_0\)</span> 相同 / same as <span class="math inline">\(z_0\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(z_0\)</span></td>
+<td>根据保留数据得到的最终代表值 / representative calculated value from the retained data</td>
+<td>由所求物理量决定 / unit of the result</td>
+</tr>
+<tr>
+<td><span class="math inline">\(p_z\)</span></td>
+<td>百分比不确定度的数值，例如 4% 时取 4 / numerical percentage uncertainty, e.g. 4 for 4%</td>
+<td>无量纲 / dimensionless</td>
+</tr>
+</tbody>
+</table>
+<p><strong>报告方式 / Reporting：</strong> 写出“结果 ± 绝对不确定度”，附<strong style="color:#c62828;">相同单位 / the same unit</strong>，并按题目要求把结果和不确定度的小数位配齐。不要在题目要求绝对不确定度时，只给一个百分数。 / Report the value plus or minus its absolute uncertainty with <strong style="color:#c62828;">the same unit</strong> and appropriate matching decimal places. Do not give only a percentage when absolute uncertainty is requested.</p>
+<h4 id="h-9d5977e0f752604e53">方法二：直接求结果的最大、最小值 / Method 2: calculate limiting values directly</h4>
+<p>这是图中评分标准接受的另一条路线；通常任选一条完整路线说明即可。 / This is the alternative route accepted in the supplied scheme; normally explain one complete route coherently.</p>
+<ol>
+<li><strong style="color:#c62828;">重复、剔除异常值 / repeat and reject justified anomalies</strong>，确定各输入量的合理上下限。 / Repeat measurements, investigate anomalies and establish justified upper and lower input limits.</li>
+<li>依据公式中各量的影响方向，<strong style="color:#c62828;">求所求量的最大值与最小值 / determine the maximum and minimum calculated results</strong>。对于正数的简单商，最大值由分子较大、分母较小得到，最小值相反；其他公式必须重新判断。 / Use the equation to choose input combinations that maximise and minimise the result. For a simple quotient of positive values, use a larger numerator and smaller denominator for the maximum, and the reverse for the minimum. Reassess other equations.</li>
+<li><strong style="color:#c62828;">确定平均或代表值 / determine the mean or representative value</strong>，并说明采用的中心值。平均读数代入的结果、重复计算结果的平均值与极限范围中点不一定相同，不能默认互换。 / Determine and state the central value used. The result from mean inputs, the mean of calculated results and the midpoint of the limiting range need not be identical.</li>
+<li>用<strong style="color:#c62828;">结果范围的半极差 / half the range of calculated results</strong>估计绝对不确定度；同时说明所报告的中心值。 / Estimate absolute uncertainty from <strong style="color:#c62828;">half the range of calculated results</strong>, stating the central value reported.</li>
+</ol>
+<div class="math block">
+\[\Large\displaystyle \Delta z=\frac{z_{\max}-z_{\min}}{2}\]
+</div>
+<p><strong>符号对应表 / Symbols and units</strong></p>
+<table>
+<thead>
+<tr>
+<th>符号 / Symbol</th>
+<th>含义 / Meaning</th>
+<th>单位 / Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\Delta z\)</span></td>
+<td>用极限结果的半极差估计的绝对不确定度 / absolute uncertainty estimated from the limiting-result half-range</td>
+<td>与 <span class="math inline">\(z\)</span> 相同 / same as <span class="math inline">\(z\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(z_{\max}\)</span></td>
+<td>输入量在合理范围内能给出的最大结果 / maximum result within justified input limits</td>
+<td>所求量的单位 / unit of the result</td>
+</tr>
+<tr>
+<td><span class="math inline">\(z_{\min}\)</span></td>
+<td>输入量在合理范围内能给出的最小结果 / minimum result within justified input limits</td>
+<td>所求量的单位 / unit of the result</td>
+</tr>
+</tbody>
+</table>
+<p><strong>适用条件与细节 / Conditions and details：</strong> 输入量组合应在物理上允许；有相关性或约束时不能随意把各自极值拼在一起。若中心值取极限范围的中点，半极差恰好给出左右对称边界；若中心值不同，上、下偏差可能不同，应按题设说明。原题还接受“最大值减平均值”或“平均值减最小值”，这属于该题评分允许，不表示两种偏差在任何数据中必定相等。 / Input combinations must be physically allowed; correlations and constraints can prevent arbitrary combinations of extremes. A midpoint central value gives symmetric limits with the half-range. Other central values can give unequal upper and lower deviations. This particular scheme also accepts maximum minus mean or mean minus minimum; that allowance does not make the two deviations universally equal.</p>
+<h4 id="h-013c42681e10094543">踩分点速记与简明英文模板 / Marking-point recall and simple English template</h4>
+<p><strong style="color:#c62828;">Repeat → reject anomalies → mean → half-range → percentage uncertainty → combine → absolute uncertainty with units.</strong></p>
+<p><strong style="color:#c62828;">重复测量 → 剔除异常值 → 平均值 → 半极差 → 百分比不确定度 → 按公式合成 → 带单位的绝对不确定度。</strong></p>
+<p>Take several repeat readings under the same conditions. Investigate and reject anomalous results where justified, and calculate the mean. Use half the range of the retained readings to estimate each absolute uncertainty. Divide each uncertainty by its mean value and multiply by 100 to find the percentage uncertainty. Combine these using the equation for the result, including any powers. Multiply the result by the combined percentage and divide by 100 to obtain its absolute uncertainty. State the unit.</p>
+<p><strong>对应原题 / Source question：</strong> <a class="internal-link" href="/notes/85082d42d69f42ca60.html#h-e8684b02e086d18bb0">PH04 202506 Q05.3</a>。本题允许忽略质量的不确定度；其他题中不能自动忽略。 / This question explicitly allows mass uncertainty to be neglected; do not assume that in other questions.</p>
+<p><strong>本题角度辨析 / Angle caution in this example：</strong> 转矩计算要使用轮实际转过的角位移，并换算为弧度，不能直接把图示小角当成总角位移。原评分表极值法中的取大、取小应理解为针对计算式中的量；一般解题时，先写出实际公式，再判断每个原始读数的极值怎样影响结果。 / Use the wheel's actual angular displacement in radians, not an unconverted small angle labelled in the diagram. Interpret the limiting-value guidance using the quantities in the calculation equation. For a new problem, write the actual equation before deciding which extremes of the raw readings maximise or minimise the result.</p>
+<details class="callout note"><summary>原评分点对照 / Original marking points</summary><div class="callout-body"><a class="image-link" href="/media/bd906c8191f7366125.png" target="_blank"><img alt="PH04-202506-Q05.3-MS-p16-1" decoding="async" loading="lazy" src="/media/bd906c8191f7366125.png" style="max-width:min(100%,1000px)"/></a>
+<a class="internal-link" href="/notes/85082d42d69f42ca60.html#h-e8684b02e086d18bb0">返回题目与折叠答案 / Return to question and folded answer</a>
+</div></details>
 <h2 id="h-d4dd8d474c93f3bfd7">速查、练习与联系 / Reference, practice and connections</h2>
 <h3 id="h-31e2f5195e20a91d29">物理量与符号 / Quantities and symbols</h3>
 <details class="callout info"><summary>本节物理量速查 / Quantity quick reference</summary><div class="callout-body"><p>符号沿用本节公式；若题目另有定义，以题设为准。 / These symbols follow this section; use any notation defined in the question.</p>
