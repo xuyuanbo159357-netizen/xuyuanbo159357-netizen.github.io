@@ -58,15 +58,15 @@
       details.append(branch(children,folder,level+1));frag.append(details);
     }return frag;
   }
-  fetch('/assets/catalog.json?v=u1-u4-20261123-knowledge-teaching-order').then(r=>r.json()).then(data=>{
+  fetch('/assets/catalog.json?v=u1-u5-20261125-syllabus-practical-guides').then(r=>r.json()).then(data=>{
     catalog=data; const nav=document.querySelector('#navigation');nav.replaceChildren();
     const top=E('a',null,'首页 / Start here');top.href='/knowledge.html';nav.append(top);
     const maps=E('a',null,'知识谱系图 / Knowledge maps');maps.href='/maps.html';nav.append(maps);
     const graph=E('a',null,'笔记关系图 / Relationships');graph.href='/graph.html';nav.append(graph);
     const prefix='A-level 物理/AQA（OxfordAQA 9630）';
     const general=catalog.filter(n=>n.folder===prefix);general.forEach(n=>nav.append(link(n)));
-    for(const u of ['U1','U2','U3','U4']){
-      const d=E('details'),s=E('summary',null,u+' · '+({U1:'力学、材料与原子',U2:'电学、波与粒子',U3:'场及其影响',U4:'能量与能源'}[u]));
+    for(const u of ['U1','U2','U3','U4','U5']){
+      const d=E('details'),s=E('summary',null,u+' · '+({U1:'力学、材料与原子',U2:'电学、波与粒子',U3:'场及其影响',U4:'能量与能源',U5:'实验与数据分析'}[u]));
       folderDetails(d,prefix+'/'+u,page.unit===u);d.append(s,branch(catalog.filter(n=>n.unit===u),prefix+'/'+u));nav.append(d);
     }
     restoreSidebarState();

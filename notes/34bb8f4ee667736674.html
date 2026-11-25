@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="OxfordAQA 9630 U1–U4 中英文物理知识库" name="description"/><title>RP06 电容器充放电及时间常量 / Capacitor charge and discharge · OxfordAQA Physics</title><link href="/assets/site.css?v=u1-u5-20261125-syllabus-practical-guides" rel="stylesheet"/><script defer="" src="/assets/app.js?v=u1-u5-20261125-syllabus-practical-guides"></script><link href="/knowledge-bridge.css" rel="stylesheet"/><script defer="" src="/knowledge-bridge.js"></script></head><body class=""><header><button aria-label="展开目录" id="menu">☰</button><a class="brand" href="/">OxfordAQA <b>PHYSICS</b><small>9630 · U1–U4</small></a><nav><a href="/#/home">学习首页</a><a href="/knowledge.html">知识库</a><a href="/exam-analysis.html">考试分析总览</a><a href="/practice.html">真题演练</a><a href="/#/home">测试与组卷</a><a class="studio-account" href="https://oxfordaqa-physics-studio.vercel.app/#/profile">我的账号</a><button id="search-open">搜索 / Search <kbd>/</kbd></button></nav></header><aside id="sidebar"><label class="nav-label">CONTENTS / 知识目录</label><div id="navigation">目录加载中…</div><footer>中英文物理知识库<br/>更新 · 2026-10-21<br/><span>3,978 篇笔记 · 12 张谱系图</span></footer></aside><main><div class="breadcrumb">U5/01 专项实验</div><h1 id="h-13e3141ed4c57d0926">RP06 电容器充放电及时间常量 / Capacitor charge and discharge</h1>
+<p><a class="internal-link" href="/notes/87a8f3b0b8c47a24a8.html#h-e5587bfa2a4f81c6c7">返回 U5 专项实验目录 / Back to the U5 practicals</a> · <a class="internal-link" href="/notes/b354832139fe2be19a.html">3 单元对应实验笔记 / Unit 3 practical notes</a></p>
+<h2 id="h-14d918c451d3baec74">实验器材 / Apparatus</h2>
+<p>低压直流电源、额定电压高于供电的电解电容、已知电阻、放电范例用的转换开关、充电范例用的单刀单掷开关、高输入阻抗电压表或电压记录器、秒表和导线。记录电阻实测值或标称公差，检查极性。采集电容电压时，电压表在测量状态下须跨接电容两端。</p>
+<h2 id="h-d155618fe8054cc45e">实验流程图 / Experimental flowchart</h2>
+<a class="image-link" href="/media/8f1e0c72eea28c1141.png" target="_blank"><img alt="RP06-flow" decoding="async" loading="lazy" src="/media/8f1e0c72eea28c1141.png" style="max-width:min(100%,1000px)"/></a>
+<h2 id="h-ed02cc947412b8db32">实验原理、流程与数据处理 / Principle, procedure and analysis</h2>
+<p>放电时电容电压下降，电阻中的电流随之减小，因此下降逐渐变缓。充电和放电的时间尺度均由 <span class="math inline">\(\tau=RC\)</span> 决定。手册举例 <strong>1000、2200、4700 μF</strong> 电解电容，<strong>10–100 kΩ、0.25 W</strong> 电阻，<strong>3、6 或 9 V</strong> 电源和 <strong>0–10 V</strong> 电压表，选配时核对极性、耐压、额定功率和采样速度。</p>
+<h3 id="h-1cdd06e72b32a332f0">A. 转换开关放电 / SPDT discharge circuit</h3>
+<a class="image-link" href="/media/863eee8951ec22b499.png" target="_blank"><img alt="RP06-handbook-p69" decoding="async" loading="lazy" src="/media/863eee8951ec22b499.png" style="max-width:min(100%,670px)"/></a>
+<p><em>用转换开关在 A 档充电和 B 档放电。OxfordAQA 9630 Practical Handbook，第 69 页。</em></p>
+<ol>
+<li>单刀双掷开关（SPDT）在 <strong>A</strong> 档连电源充电，在 <strong>B</strong> 档隔离电源并接通电阻放电。手册图中的电压表接在放电支路，<strong>切到 B 后才与电容并联</strong>。充电支路须满足元件安全电流；若电源不能安全限流，按实验室要求使用限流电阻。</li>
+<li>先试放电以选采样间隔，再切回 A 让电容充分充电。切到 B 时启动秒表，立即记录 <span class="math inline">\(t=0\)</span> 的初值 <span class="math inline">\(V_0\)</span>。若需连续观察切换前后的读数，可用高输入阻抗的记录器直接跨接电容。手册建议约每 <strong>5 s</strong> 读一次；放得较慢时约每 <strong>10 s</strong> 读一次。</li>
+<li>同一电容改变 <span class="math inline">\(R\)</span> 可比较时间常量；也可改变 <span class="math inline">\(C\)</span>，每轮先充到该轮初值。直接画 <span class="math inline">\(V_C\)</span> 对 <span class="math inline">\(t\)</span>，再画 <span class="math inline">\(\ln(V_C/V_0)\)</span> 对 <span class="math inline">\(t\)</span>，斜率 <span class="math inline">\(-1/\tau\)</span>。由 <span class="math inline">\(\tau\)</span> 与 <span class="math inline">\(R\)</span> 求 <span class="math inline">\(C\)</span>。<span class="math inline">\(V_C=0.368V_0\)</span> 对应约一个时间常量。</li>
+</ol>
+<h3 id="h-2899dde25a53479f28">B. 串联电阻充电 / SPST charging circuit</h3>
+<a class="image-link" href="/media/d30e38eee2af7e368e.png" target="_blank"><img alt="RP06-handbook-p71" decoding="async" loading="lazy" src="/media/d30e38eee2af7e368e.png" style="max-width:min(100%,500px)"/></a>
+<p><em>电容器经串联电阻充电的电路。OxfordAQA 9630 Practical Handbook，第 71 页。</em></p>
+<ol>
+<li>先通过电阻安全放尽余电。单刀单掷开关（SPST）断开时确认 <span class="math inline">\(V_C\approx0\)</span>，闭合开关让电容通过电阻充电，同时计时。</li>
+<li>每 <strong>5 s</strong> 或合适的较长间隔记录 <span class="math inline">\(V_C\)</span>，到读数接近稳定值 <span class="math inline">\(V_\infty\)</span>。改变 <span class="math inline">\(R\)</span> 或 <span class="math inline">\(C\)</span> 前先断电并复位电容，再重复。画 <span class="math inline">\(V_C\)</span> 对 <span class="math inline">\(t\)</span>，约 <span class="math inline">\(0.632V_\infty\)</span> 对应一个 <span class="math inline">\(\tau\)</span>。若要求用充电读数线性化，可将 <span class="math inline">\(\ln[(V_\infty-V_C)/V_\infty]\)</span> 对 <span class="math inline">\(t\)</span> 作图，斜率为 <span class="math inline">\(-1/\tau\)</span>。</li>
+</ol>
+<h2 id="h-12ba5578f438a6dabe">数据、图像与结论 / Data, graphs and conclusions</h2>
+<h3 id="h-d9718bcba06893d8a3">制表 / Tabulating data</h3>
+<p>充、放电分别制表。左列 <span class="math inline">\(t/\mathrm s\)</span>，各次 <span class="math inline">\(V_C/\mathrm V\)</span> 和平均电压分列。单独记下每次放电 <span class="math inline">\(V_0\)</span>，处理列 <span class="math inline">\(\ln(V_C/V_0)\)</span> 无单位。若重复各次初值不同，先分别归一化再比较。</p>
+<h3 id="h-eeee5bb8f358ae7a3c">有效数字 / Significant figures</h3>
+<p>同一个电压量程保留相同小数位，计时和对数计算用未舍入值。越接近零，相对电压不确定度越大，要按数据质量和题设选择用于拟合的范围。</p>
+<h3 id="h-2cdfdd9481697192d1">不确定度 / Uncertainties</h3>
+<p>同步开关与计时，先试测选定足够密的采样间隔。画最佳线和题目要求的可接受极限线，用各自斜率求 <span class="math inline">\(\tau\)</span>，再比较范围。由 <span class="math inline">\(C=\tau/R\)</span> 求电容时，按题意合成 <span class="math inline">\(\tau\)</span> 与 <span class="math inline">\(R\)</span> 的百分不确定度。</p>
+<h3 id="h-5913166a7f24243a27">作图 / Graphing</h3>
+<p>画 <span class="math inline">\(V_C\)</span> 对 <span class="math inline">\(t\)</span> 观察充、放电曲线，另画 <span class="math inline">\(\ln(V_C/V_0)\)</span> 对 <span class="math inline">\(t\)</span> 求 <span class="math inline">\(S=-1/\tau\)</span>。留意切换与触发偏差，可检查截距是否与零一致。取对数需 <span class="math inline">\(V_C&gt;0\)</span>，末段读到零时不能直接取对数。</p>
+<h3 id="h-fbd5dfa92b82ae64fd">样例数据 / Worked data</h3>
+<p><strong>手册 p. 67 样例。</strong> 放电数据以 <span class="math inline">\(9.30\,\mathrm V\)</span> 为初值。充电、放电分表记录，各自使用本次测量的电压基准。下表对数使用未舍入的比值计算。</p>
+<table>
+<thead>
+<tr>
+<th>放电 <span class="math inline">\(t\)</span>/s</th>
+<th><span class="math inline">\(V_C\)</span>/V</th>
+<th><span class="math inline">\(\ln(V_C/V_0)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00</td>
+<td>9.30</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>10.00</td>
+<td>7.61</td>
+<td>-0.201</td>
+</tr>
+<tr>
+<td>20.00</td>
+<td>6.13</td>
+<td>-0.417</td>
+</tr>
+<tr>
+<td>30.00</td>
+<td>4.90</td>
+<td>-0.641</td>
+</tr>
+<tr>
+<td>40.00</td>
+<td>4.12</td>
+<td>-0.814</td>
+</tr>
+<tr>
+<td>60.00</td>
+<td>2.98</td>
+<td>-1.138</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>充电 <span class="math inline">\(t\)</span>/s</th>
+<th><span class="math inline">\(V_C\)</span>/V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>10.00</td>
+<td>3.00</td>
+</tr>
+<tr>
+<td>20.00</td>
+<td>5.00</td>
+</tr>
+<tr>
+<td>58.00</td>
+<td>6.00</td>
+</tr>
+<tr>
+<td>120.00</td>
+<td>6.50</td>
+</tr>
+</tbody>
+</table>
+<a class="image-link" href="/media/8a12ad9bef73d83d28.png" target="_blank"><img alt="RP06-graphs" decoding="async" loading="lazy" src="/media/8a12ad9bef73d83d28.png" style="max-width:min(100%,1000px)"/></a>
+<p><strong>结论 / Conclusion。</strong> 放电直线斜率约 <span class="math inline">\(-0.0192\,\mathrm{s^{-1}}\)</span>，得 <span class="math inline">\(\tau\approx52\,\mathrm s\)</span>。若 <span class="math inline">\(R=22\,\mathrm{k\Omega}\)</span>，得 <span class="math inline">\(C\approx2.4\,\mathrm{mF}\)</span>。标称 <span class="math inline">\(22\,\mathrm{k\Omega}\times2200\,\mathrm{\mu F}\)</span> 给约 48 s，可用元件公差和实验条件解释差异。两组原表的电压终值不应互相代用。</p>
+<h2 id="h-e338a3bf9c7062a237">安全与易失分点 / Safety and common pitfalls</h2>
+<p>选使过程可充分采样的 <span class="math inline">\(RC\)</span>。电压表应有高输入电阻，否则它会提供并联放电路径。接近零的读数相对不确定度较大，取对数前检查数据。改接电路前先经电阻安全放电。</p>
+<h2 id="h-1c33e72dd60e1eee99">英文复述 / English recall</h2>
+<p>Record capacitor p.d. against time on charging and discharging. Use the negative gradient of the discharge log-linear plot to find <span class="math inline">\(RC\)</span>.</p>
+<h2 id="h-b2d8ebdd1f97e26956">教材、手册与真题 / References</h2>
+<p>教材 §19.4 pp. 346–349，手册 pp. 67–71。</p>
+<div id="backlinks"><section class="backlinks"><h2>关联笔记 / Linked mentions</h2><ul><li><a href="/notes/87a8f3b0b8c47a24a8.html">U5（PH05）实验与数据分析复习讲义 / Physics in Practice</a></li><li><a href="/notes/eb266c811e30c98103.html">实验与数据分析技能 / Practical and analytical skills</a></li></ul></section></div><footer class="page-footer">OxfordAQA International AS and A-level Physics (9630) · U1–U4</footer></main><dialog id="search-dialog"><div class="search-head"><input aria-label="搜索笔记" id="search-input" placeholder="搜索知识点、物理模型、真题 / Search notes"/><button aria-label="关闭搜索" id="search-close">✕</button></div><div id="search-results">输入关键词搜索本知识库</div></dialog><script id="page-data" type="application/json">{"source": "A-level 物理/AQA（OxfordAQA 9630）/U5/01 专项实验/RP06 电容器充放电及时间常量 - Capacitor charge and discharge.md", "url": "/notes/34bb8f4ee667736674.html", "unit": "U5"}</script></body></html>
