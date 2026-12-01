@@ -19,7 +19,7 @@
 .rp-methods button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:7px 9px;min-height:60px;line-height:1.2;border:1px solid #bdd3c8;border-radius:7px;background:#fff;color:var(--ink)}
 .rp-methods button:hover{background:#f0f8f3}.rp-methods button[aria-pressed=true]{background:var(--mint);border-color:#529781;box-shadow:inset 0 -2px #5c9d85}
 .rp-methods button strong{font-size:.89rem}.rp-methods button span{font-size:.81rem;color:var(--muted)}.rp-methods .timing{margin-top:6px;color:var(--muted);font-size:.83rem;font-weight:400}
-</style>
+#sketch{position:relative}#operate-part{position:absolute;transform:translate(-50%,-50%);padding:.3em .65em;background:#165e52;color:white;border:2px solid white;border-radius:1em;box-shadow:0 1px 5px #4558;touch-action:none;cursor:ew-resize}.apparatus-control{margin:.5rem 1rem;padding:.7rem;background:#f2f8f6;border-radius:.5rem}.apparatus-control input,.apparatus-control svg{display:block;width:100%}.apparatus-control svg{max-height:90px}.apparatus-control output{font-weight:700}#sketch{touch-action:pan-y;cursor:ew-resize}#sketch #operate-part{position:static;transform:none;display:block;margin:0 auto 6px}#sketch #effect-view{width:100%;height:auto}</style>
 </head>
 <body>
 <header class="top"><div class="wrap top-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">U5</span><span>物理实验室</span><span class="spec">OxfordAQA 9630</span></div><span id="progress" class="progress-count"></span></div></header>
@@ -30,8 +30,10 @@
 <header class="labheader"><div><span class="badge" id="lab-badge"></span><h2 id="lab-title"></h2><p id="lab-en"></p></div></header>
 <section class="panel sub"><h3>手册范例 · 装置与操作</h3><p>选择页码可查看本实验完整的器材清单、装置图、操作方法与手册所列数据。下方滑块用于练习读数与作图。</p><label>手册原页 <select id="manual-page"></select></label> <a id="manual-zoom" target="_blank">打开官方手册对应页</a><details open><summary>查看手册原页</summary><img id="manual-img" style="display:block;width:100%;height:auto" alt=""></details></section><div class="lesson-grid">
 <section class="panel" aria-labelledby="apparatus-title">
-<div class="panel-head"><h3 id="apparatus-title">实验装置</h3><span class="kicker">OxfordAQA 实验手册原图</span></div>
-<dl id="lab-purpose" style="padding:0 1rem"></dl><div class="sketch" id="sketch"><img id="apparatus-original" style="display:block;width:100%;height:auto;background:white" alt=""></div><p class="figure-note apparatus-live" id="figure-note"></p>
+<div class="panel-head"><h3 id="apparatus-title">实验装置</h3><span class="kicker">互动装置 · 拖动调节</span></div>
+<dl id="lab-purpose" style="padding:0 1rem"></dl><div class="sketch" id="sketch"><div id="live-device"></div><svg id="effect-view" viewBox="0 0 360 84" role="img"></svg><button id="operate-part" type="button" aria-controls="apparatus-control"></button></div>
+<section id="apparatus-control" class="apparatus-control"><label id="operate-label" for="operate-range"></label> <output id="operate-value" for="operate-range"></output>
+<input id="operate-range" type="range"><div id="watch-tools" hidden><button type="button" id="watch">启动停表</button> <button type="button" id="zero">复位</button> <output id="seconds"></output></div><div id="effect-reading"></div></section><p class="figure-note apparatus-live" id="figure-note"></p>
 <div class="apparatus-meta"><div class="part-tools" id="parts" aria-label="查看装置部件"></div><p class="part-note" id="part-note" role="status"></p>
 <details class="source-panel" id="source-panel"><summary>查看手册配图 <span class="kicker" id="source-count"></span></summary><label class="sr" for="source-figure">选择配图</label><select id="source-figure"></select><figure id="source-drawing"><img id="source-image" alt="" loading="lazy"><figcaption id="source-caption"></figcaption></figure></details></div>
 </section>
@@ -113,7 +115,7 @@ B("波义耳与查理定律","Boyle’s law and Charles’s law","固定一种�
 "查理定律的正比关系必须用 K；波义耳实验必须用绝对压强。",
 "Wait for thermal equilibrium before taking each reading.","每次读数前先等待装置达到热平衡。",
 "For a fixed mass of gas, which quantity is kept constant in Boyle’s law?",["Absolute temperature","Volume","Pressure","Density"],0,"波义耳定律在气体量固定、温度恒定时检验 pV 为常量。",[
-M("波义耳定律 · 定温",[F("mass","悬挂总质量",200,1000,200,200,"g")],[C("mass","总质量 / g"),C("v","V / mL"),C("x","p / kPa"),C("y","1/V / mL⁻¹")],(p,z)=>{const pressure=101-p.mass*g/(1e6*pi*.006**2),v=404/pressure*z;return {mass:p.mass,v,x:pressure,y:1/v};},"p / kPa","1/V / mL⁻¹","从 4.0 mL 空气开始，p = pₐₜₘ − mg/A。理想直线斜率为 1/(pV)。",s=>"pV ≈ "+num(1/s,3)+" kPa·mL","boyle"),
+M("波义耳定律 · 定温",[F("mass","悬挂总质量",200,1000,200,200,"g")],[C("mass","总质量 / g"),C("v","V / mL"),C("x","p / kPa"),C("y","1/V / mL⁻¹")],(p,z)=>{const pressure=101-p.mass*g/(1e6*pi*.008**2),v=404/pressure*z;return {mass:p.mass,v,x:pressure,y:1/v};},"p / kPa","1/V / mL⁻¹","从 4.0 mL 空气开始，p = pₐₜₘ − mg/A。理想直线斜率为 1/(pV)。",s=>"pV ≈ "+num(1/s,3)+" kPa·mL","boyle"),
 M("查理定律 · 定压",[F("t","水浴温度",20,85,1,50,"°C"),F("l0","20 °C 时气柱长度",40,100,1,65,"mm")],[C("t","温度 / °C"),C("x","温度 / °C"),C("y","L / mm")],(p,z)=>({t:p.t,x:p.t,y:p.l0*(p.t+273.15)/293.15*z}),"温度 / °C","气柱 L / mm","截面积恒定：L ∝ V ∝ T；外推摄氏温标直线，气柱长度为零时对应绝对零度。", (s,b)=>"外推 L = 0：T ≈ "+num(-b/s,3)+" °C（远距离外推对散点敏感）","charles")]),
 B("灯丝灯与 LED 验证光强反平方关系","Inverse-square law for light","用 LED 作探测器，测量灯光产生的电动势。",
 ["100 W 灯丝灯与 LED 同高，LED 对准灯丝中心，长脚接毫伏表正端。","量外表面间距 d，取至少八个距离，每个距离重复测量。灯泡很热，读尺时避免接触。","有明显环境光时先读总电动势，再插入不透明卡片读背景，两者相减后取平均。","作平均净电动势的负二分之一次方对 d 的图。横截距为 −(d₁+d₂)，反映灯丝和感光位置相对外表面的总偏移。"],
@@ -173,7 +175,7 @@ const apparatus={
  calorimeter:A("带盖保温量热器内有水、浸没式加热器、温度计与搅拌器。",[H(76)],
  ["body","水量热器","空容器与装水容器分别称重，用质量差算水的质量。盖与隔热结构减少散热。"],["probe","探头与搅拌器","轻搅使水温均匀，探头浸入水中且尽量不接触容器壁。"],["circuit","加热电路","测加热器两端电压和经过它的电流，计通电时间。"]),
  boyle:A("筒身竖直固定、喷嘴夹闭；砝码向下拉活塞，使密封空气体积增大。",[H(83)],
- ["syringe","封口与气柱","软管用夹子夹闭，保持气体量不变。量体积时用气体实际占据的空间。"],["load","砝码与拉环","增加悬挂质量会拉出活塞；平衡时 p = pₐₜₘ − mg/A（忽略摩擦）。模拟用 12 mm 活塞直径、101 kPa 大气压换算悬挂质量。"],["stand","支架与配重","固定注射器筒身，支架底部配重；体积调整后先等温度恢复。"]),
+ ["syringe","封口与气柱","软管用夹子夹闭，保持气体量不变。量体积时用气体实际占据的空间。"],["load","砝码与拉环","增加悬挂质量会拉出活塞；平衡时 p = pₐₜₘ − mg/A（忽略摩擦）。模拟用 16 mm 活塞直径、101 kPa 大气压换算悬挂质量。"],["stand","支架与配重","固定注射器筒身，支架底部配重；体积调整后先等温度恢复。"]),
  charles:A("气柱和温度计浸在同一水浴中；移动液塞上方与大气连通。",[H(85),H(81)],
  ["tube","毛细管与液塞","毛细管下端密封，液塞在气柱上方自由移动，使气体压强近似恒定。"],["scale","气柱长度 L","截面积固定时体积与长度成正比。量封闭底端到液塞下沿的长度。"],["bath","水浴与温度计","让水温均匀并等到热平衡后，读水温和气柱长度。"]),
  ldr:A("沿光轴量发光位置到 LDR 感光面的实际距离。",[["RP10-ldr-diagram","本地知识库补绘 · 9630 考纲的 LDR 装置"],["RP10-handbook-p89","OxfordAQA Practical Handbook · p. 89 · LED 对照方案"],["RP10-handbook-p88","OxfordAQA Practical Handbook · p. 88 · 有效距离校正"]],
@@ -203,6 +205,98 @@ const switchPart=(x,y,right,b)=>O(x,y,4,"#fff",ink)+O(x+right,y,4,"#fff",ink)+L(
 let partChoice=null;
 
 const purposeByFigure={"drop": ["用自由落体测重力加速度 g。", "改变钢球从静止释放至触板的下落距离。", "用米尺量下落距离 s，用电子计时器测释放至触板的时间 t，每个距离重复计时。", "画 s 对平均时间平方的图，斜率的两倍为 g。"], "gates": ["用两道光门测重力加速度 g。", "固定释放点和上光门，只移动下光门，改变两门间距 h。", "用米尺量两光束间距 h，计时器测钢球从上门到下门的时间 t，每个间距重复计时。", "用平均时间绘制 2h/t 对 t 的图，斜率为 g。2 kg 配重压在立杆左侧的底座上，软垫放在钢球落点。"], "wire": ["测定钢丝的杨氏模量。", "只在试验线上增减砝码，保持参考线的载荷不变。", "量试验线原长、多个位置的直径，记录新增质量和每级载荷下的游标读数。", "读数差给出伸长量，新增质量乘 g 得拉力，再用比例段斜率求杨氏模量。"], "wireHorizontal": ["用水平拉伸法测线材的杨氏模量。", "改变越过滑轮的悬挂质量。", "量受拉线段原长和多处直径，用精细标尺或移动显微镜读每级载荷下标记的位置。", "位置变化给出伸长量，将伸长量与额外拉力对应，求杨氏模量。"], "cell": ["测电池的电动势和内阻。", "调节外电路变阻器，使电流改变。", "用电流表和电压表同时读取电流 I 与电池端电压 V，并记录断路时的电压。", "画 V 对 I 的图，纵截距为电动势，斜率的绝对值为内阻。"], "pendulum": ["检验单摆周期与摆长的关系，并求 g。", "改变悬点至摆球中心的长度，保持小摆角。", "用米尺量摆长 L，用秒表测十个完整周期的总时间并重复计时。", "平均总时间除以十得 T，T² 对 L 的斜率为 4π²/g。"], "spring": ["检验弹簧振子的周期与悬挂质量的关系。", "在同一弹簧上逐级增加悬挂质量。", "记录包括砝码钩在内的总质量 m，测十个完整振动的总时间并重复计时。", "求周期 T，由 T² 对 m 的斜率 4π²/k 求劲度系数。"], "slits": ["利用双缝干涉测激光波长。", "移动屏，改变双缝到屏的距离 D；保持双缝和光源不变。", "量 D 和多条亮纹中心的总跨距，数清间隔数。另测或查双缝间距 s。", "总跨距除以间隔数得条纹间距 w，再用 λ = ws/D。"], "grating": ["用衍射光栅测激光波长。", "保持装置固定，依次选取中央两侧不同级次 n 的亮斑。", "量光栅到屏的距离和各亮斑到中央亮斑的偏距，记录级次与光栅标称线密度。", "由偏距和屏距求角度 θ，由线密度求栅距 d，再用 λ = d sinθ/n。"], "discharge": ["研究电容放电曲线并测时间常量。", "切至放电支路后，在不同时间取样；同轮保持 R 和 C 不变。", "用秒表读经过时间 t，用并联电压表读对应的电容电压及其初值。", "电压降至初值的约 36.8% 时，经过时间等于一个时间常量。"], "charge": ["研究电容充电曲线并测时间常量。", "从电容已放尽电荷开始，闭合开关，在不同时间取样。", "记录经过时间和对应的电容电压，并测最终稳定电压。", "电压升至最终值的约 63.2% 时，经过时间等于一个时间常量。"], "transformer": ["研究次级电流改变时变压器效率的变化。", "调节次级负载电阻，使次级电流改变；保持线圈接法不变。", "每一档同时读初级电压、电流和次级电压、电流，共四个交流表读数。", "按手册用两侧 VI 的比值求效率，画效率对次级电流的图。"], "heater": ["用电加热测金属的比热容。", "向同一金属块持续供电，通过加热时间控制输入电能。", "称金属块质量，测初温、断电后最高温度、通电时间，以及加热期间的电压和电流。", "由电压、电流和时间估算输入电能，再除以质量和温升求比热容。"], "calorimeter": ["用电加热测水的比热容。", "加热一定质量的水，控制通电时间，搅拌使水温均匀。", "称空量热器及装水后的质量，测初温、末温、电压、电流和通电时间。", "两次称量之差给出水的质量，用电能、质量与温升求比热容，并考虑量热器吸热。"], "boyle": ["检验一定质量气体在恒温时的压强与体积关系。", "逐级增加向下拉活塞的总质量，使封闭空气膨胀；每档等温度恢复。", "量活塞密封处直径，记录悬挂质量和注射器体积读数，并记录采用的大气压。", "由 p = pₐₜₘ − mg/A 求气体绝对压强，画 1/V 对 p 的图。"], "charles": ["检验定压下气体体积与温度的关系，并估计绝对零度。", "让水浴逐渐冷却，使封闭气柱温度改变。", "达到热平衡后，同时读取水浴的摄氏温度和均匀毛细管内的气柱长度。", "气柱长度与体积成正比。将长度对摄氏温度的直线外推至零长度。"], "led": ["用 LED 检验灯光强度随有效距离的平方反比关系。", "沿米尺改变灯与 LED 的外表面间距 d，保持两者同高、对准。", "量 d 和 LED 的毫伏读数；环境光明显时再插入遮光卡测背景。至少取八个距离，每处重复。", "扣除背景并求平均净电动势 E，画 1/√E 对 d 的图，横截距给出距离修正量的负值。"]};
+function sketch(m,p,r){
+ const t=m.figure,a=apparatus[t];
+ let b="";
+ if(t==="drop"||t==="gates"){
+  const timed=t==="drop", yy=135+105*(p[timed?"s":"h"]-m.fields[0].min)/(m.fields[0].max-m.fields[0].min), top=timed?70:103;
+  b+=L(101,32,101,260,steel,6)+R(29,258,113,9,"#a9bfb5","#739386",2)+L(48,267,495,267,steel,1)+guide(201,70,201,257);
+  b+=group("release",clamp(101,49)+L(111,49,200,49)+R(183,40,37,21,"#81a998",ink,3)+O(201,70,9,"#557c6d",ink)+T(231,46,timed?"Release mechanism":"Electromagnet","start")+T(240,83,"Steel ball bearing","start")+L(211,72,235,79,steel,1)+
+   (timed?P("M207 40v-14h33",steel,1.5):P("M219 49c20 0 32-24 56-24h23",steel,1.5)+T(307,30,"Low-voltage DC","start"))+target(180,36,44,45));
+  b+=group("distance",D(264,top,264,yy)+guide(220,top,264,top)+guide(220,yy,264,yy)+T(277,(top+yy)/2+5,(timed?"D":"h")+" = "+num(p[timed?"s":"h"],3)+" m","start")+target(259,top,10,yy-top));
+  if(timed){
+   b+=group("pad",R(170,yy,63,8,"#81b59f",ink,2)+P("M232 "+(yy+4)+"H314V205H349",accent,1.6)+P("M211 40V24H427V155",steel,1.4)+readout(349,155,"Electronic timer",num(r.t,4)+" s",128)+T(89,yy+6,"Contact pad","end")+target(168,yy-7,68,25));
+  }else{
+   b+=group("gates",[103,yy].map((y,i)=>clamp(101,y)+L(111,y,177,y)+R(177,y-7,48,14,"#b4d9c8",accent,2)+L(183,y,218,y,orange,2)+T(91,y-4,i?"Lower gate":"Upper gate","end")+T(91,y+14,i?"STOP":"START","end")).join("")+P("M225 103H376v49M225 "+yy+"H397V152",steel,1.4)+readout(350,152,"Timer",num(r.x,4)+" s",132)+target(175,93,52,20)+target(175,yy-10,52,20));
+   b+=group("base",R(38,240,47,17,"#a3b9ad",ink,3)+R(171,253,60,8,"#c8d9cf",ink,2)+T(69,287,"2 kg")+T(204,287,"Safety pad"));
+  }
+ }else if(t==="wire"){
+  const z=4+Math.min(15,r.y*2.4),base=179;
+  b+=group("wires",R(140,28,246,14,"#a9bfb5",ink,3)+L(219,42,219,244,ink,1.6)+L(300,42,300,249+z,ink,1.6)+T(204,75,"Reference wire","end")+T(316,75,"Test wire","start")+D(404,43,404,base-8)+T(415,118,"L = "+num(p.l)+" m","start")+target(210,49,100,78));
+  b+=group("scales",scaleV(209,base,24,44)+scaleV(233,base+z,30,34)+L(263,base+z+16,300,base+z+16,accent,2)+T(202,base+23,"Main scale","end")+T(310,base+z+20,"Vernier scale","start")+T(376,244,"ΔL = "+num(r.y,3)+" mm")+target(204,base-5,101,60));
+  b+=group("load",masses(219,244,1,30)+masses(300,247+z,Math.min(5,2+Math.floor(p.f/12)),34)+T(339,277,"Added load "+num(p.f)+" N","start")+target(281,247,41,42));
+ }else if(t==="wireHorizontal"){
+  const x=298+Math.min(36,r.y*4), y=113;
+  b+=R(66,149,390,14,"#c0d0c7",ink,2)+R(416,165,19,85,"#b6c9be",ink,2)+L(103,y,449,y,ink,1.9)+D(110,83,440,83)+T(274,70,"Working length L = "+num(p.l)+" m");
+  b+=group("clamp",P("M100 104H64q-22 0-22 24v27q0 23 22 23h36",accent,6)+R(64,118,40,29,"#c6b79a","#8d785e",2)+R(65,100,35,12,"#ccbca0","#8d785e",2)+L(81,42,81,98,ink,2)+L(62,54,100,54,ink,2)+T(57,207,"G-clamp","start")+target(39,94,69,89));
+  b+=group("scales",scaleH(236,130,186,15)+L(x,106,x,132,orange,2.5)+T(x,105,"Marker")+T(293,197,"Precision ruler / travelling microscope")+T(294,224,"ΔL = "+num(r.y,3)+" mm")+target(229,105,196,44));
+  b+=group("load",O(452,128,15,"#d2e7de",ink)+O(452,128,3.5,ink,"none")+L(467,128,467,193,ink,1.6)+masses(467,194,Math.min(6,1+Math.floor(p.f/8)),29)+T(476,113,"Pulley","start")+T(442,261,num(p.f)+" N")+target(433,113,53,130));
+ }else if(t==="cell"){
+  b+=P("M62 102H260M279 102H445V222H361M288 222H194M160 222H62V169M62 127V102",ink,2);
+  b+=group("battery",L(260,83,260,121)+L(279,91,279,113)+T(269,143,"Cell ε = "+num(p.emf)+" V")+target(251,79,37,46));
+  b+=group("voltmeter",P("M123 102V48H252M286 48H388V102")+meter(269,48,"V")+j(123,102)+j(388,102)+T(303,37,num(r.y,4)+" V","start")+target(247,26,44,44));
+  b+=group("switch",L(62,165,62,130,accent,2.5)+O(62,128,4)+O(62,168,4)+T(82,156,"Switch","start")+target(52,123,20,51));
+  b+=group("load",meter(177,222,"A")+R(288,212,73,20,"#fff",ink,2)+L(300,243,350,199,accent,2,'marker-end="url(#app-arr)"')+T(177,261,num(r.x,4)+" A")+T(325,261,"Variable resistor "+num(p.rload)+" Ω")+target(285,208,80,29));
+ }else if(t==="slits"||t==="grating"){
+  const dual=t==="slits", front=dual?328+81*(p.d-.5):444,y=132,origin=dual?170:137;
+  b+=group("laser",R(37,120,58,25,"#397c66",ink,3)+T(66,110,"Laser")+L(95,y,origin,y,orange,2)+
+   (dual?R(119,104,6,55,"#9cbbae",ink,2)+T(116,185,"Single slit","end"):R(132,95,8,73,"#a8cab9",ink,2)+T(137,189,"Grating"))+target(33,117,66,31));
+  if(dual){
+   b+=group("slits",R(165,100,8,65,"#9ec3b3",ink,2)+L(165,127,173,127,"#fff",2)+L(165,136,173,136,"#fff",2)+T(170,194,"Double slit")+T(170,217,"s = "+num(p.s)+" mm")+target(160,97,17,71));
+   b+=P("M174 127L"+front+" 75M174 127L"+front+" 185M174 136L"+front+" 75M174 136L"+front+" 185",steel,1.1)+guide(174,y,front,y);
+   const sep=Math.min(17,5+r.y*2);
+   let stripes="";
+   for(let i=-4;i<=4;i++)stripes+= L(front+2,y+i*sep,front+20,y+i*sep,orange,i===0?3:1.8);
+   b+=group("screen",R(front,53,24,156,"#e2efe8",ink,2)+stripes+T(front+12,40,"Screen")+D(front+34,y,front+34,y+sep)+T(front+43,y+10,"w","start")+T(444,231,"w = "+num(r.y,3)+" mm")+target(front-4,49,32,164));
+  }else{
+   const sine=n=>n*p.w*p.density*1e-6, f=n=>sine(n)/Math.sqrt(1-sine(n)**2), scale=78/f(5), selected=y-scale*r.dist;
+   let beams=guide(origin,y,front,y),spots=O(front,y,3.5,orange,"none");
+   for(let i=-5;i<=5;i++){if(i===0)continue;let y1=y-f(i)*scale;
+    beams+=L(origin,y,front,y1,Math.abs(i)===p.n?orange:"#9ab9ad",Math.abs(i)===p.n?2.1:1);
+    spots+=O(front,y1,Math.abs(i)===p.n?4.2:2.3,Math.abs(i)===p.n?orange:accent,"none");
+   }
+   b+=group("angle",beams+P("M182 132 Q182 "+(132+(selected-y)*.08)+" 181 "+(132+(selected-y)*.14),accent,2)+T(230,109,"θ = "+num(Math.asin(r.y)*180/pi,3)+"°")+target(173,118,28,18));
+   b+=group("screen",L(front,44,front,218,ink,3)+spots+T(front,33,"Screen")+T(front+19,136,"0","start")+D(front+24,y,front+24,selected)+T(front+34,(selected+y)/2+3,"h","start")+T(442,238,"Order ±"+p.n+": "+num(r.dist,3)+" m")+target(front-7,46,15,172));
+  }
+  b+=D(origin,254,front,254)+guide(origin,220,origin,259)+guide(front,219,front,258)+T((origin+front)/2,279,"D = "+(dual?num(p.d,3):"1.00")+" m");
+ }else if(t==="discharge"){
+  b+=P("M65 72H184M65 72V142M65 158V218H468M238 72H468V128M468 166V218",ink,2);
+  b+=group("switch",L(48,142,82,142)+L(55,158,75,158)+O(184,72,4)+O(238,72,4)+P("M211 107L234 75",accent,2.7)+T(183,56,"A")+T(239,56,"B")+T(211,33,"Changeover switch")+T(65,257,"Low-voltage DC")+target(173,60,77,51));
+  b+=group("cap",P("M211 107V139M189 139H233M189 155H233M211 155V218")+T(180,153,"C","end")+T(242,140,"+","start")+j(211,218)+T(211,250,"C = "+p.c+" μF")+target(185,133,51,27));
+  b+=group("load",P("M337 72v58m0 34v54")+meter(337,147,"V")+R(458,128,20,38,"#fff",ink,2)+j(337,72)+j(337,218)+j(468,218)+T(425,147,"R","end")+T(335,256,num(r.raw,3)+" V")+T(463,256,p.r+" kΩ")+target(316,125,43,43)+target(452,124,31,46));
+ }else if(t==="charge"){
+  b+=P("M105 136V63H302V96M302 114V161M302 201V228H105V193M105 158V151",ink,2);
+  b+=group("switch",L(84,136,126,136)+L(92,151,118,151)+O(105,158,4)+O(105,193,4)+L(105,162,105,189,accent,2.5)+T(74,148,"6 V","end")+T(80,210,"Switch","end")+target(91,152,26,48));
+  b+=group("cap",L(277,96,327,96)+L(277,114,327,114)+T(263,108,"C","end")+T(336,97,"+","start")+P("M302 81H423V88M423 122V136H302")+meter(423,105,"V")+j(302,81)+j(302,136)+T(423,157,num(r.raw,3)+" V")+T(318,55,p.c+" μF")+target(271,90,62,30));
+  b+=group("load",R(292,161,20,40,"#fff",ink,2)+T(329,186,"R = "+p.r+" kΩ","start")+target(287,156,30,50));
+ }else if(t==="transformer"){
+  b+=group("core",R(232,67,75,148,"#9fb8ac",ink,8)+R(246,87,47,106,"#f5faf7","#7c9c8e",4)+T(269,241,"Laminated core")+target(229,63,82,155));
+  b+=group("primary",P("M56 117V55H126M160 55H221V93M221 171V210H56V151")+meter(56,134,"~")+meter(143,55,"A")+P("M182 55v60m0 34v61")+meter(182,132,"V")+j(182,55)+j(182,210)+Array.from({length:6},(_,i)=>P("M221 "+(93+i*13)+"q23 6.5 0 13",orange,2.8)).join("")+T(143,29,"Primary"));
+  b+=group("secondary",P("M319 93V55H388M422 55H481V116M481 149V210H319V171")+meter(405,55,"A")+P("M372 55v60m0 34v61")+meter(372,132,"V")+j(372,55)+j(372,210)+R(472,116,18,33,"#fff",ink,2)+L(465,153,496,110,accent,2,'marker-end="url(#app-arr)"')+Array.from({length:6},(_,i)=>P("M319 "+(93+i*13)+"q-23 6.5 0 13",accent,2.8)).join("")+T(408,29,"Secondary")+T(459,183,"Load"));
+  b+=T(138,257,"Pᵢₙ = "+num(r.input,3)+" W")+T(405,257,"Pₒᵤₜ = "+num(r.out,3)+" W");
+ }else if(t==="heater"||t==="calorimeter"){
+  const water=t==="calorimeter";
+  b+=group("body",R(78,226,206,9,"#8fa99e",ink,3)+R(99,100,161,125,"#e2d7bf","#a6967b",8)+
+    (water?P("M113 105v104h131V105","#3b7963",2,"#c0e9dd")+R(106,93,146,12,"#8fa99e",ink,2)+T(176,199,"Water"):R(114,106,130,105,"#abc6b9",ink,3)+T(175,195,"Metal block"))+
+    P("M151 90Q153 45 84 59M165 90Q163 31 81 40",steel,1.7)+R(150,90,17,86,"#eab079","#b76a39",2)+T(116,75,"Immersion heater")+T(177,259,"Insulation")+target(95,94,169,133));
+  b+=group("probe",R(194,62,12,107,"#fff",ink,3)+L(200,154-Math.min(74,r.x),200,169,orange,1.7)+O(200,169,5,orange,"none")+T(204,47,"Thermometer")+
+    (water?P("M222 176h10V110q0-15 11-18h24",accent,2.5)+T(245,76,"Stirrer"):"")+target(190,59,21,118));
+  b+=group("circuit",P("M316 138V110H345M367 110H389M423 110H480V158M480 193V219H316V154")+L(303,138,329,138)+L(309,154,323,154)+switchPart(345,110,22,true)+meter(406,110,"A")+R(471,158,18,35,"#fff",ink,2)+P("M452 110V158M452 192V219")+meter(452,175,"V")+j(452,110)+j(452,219)+T(401,85,"Heater circuit")+T(406,243,"12 V · 2 A")+target(310,100,187,127));
+  b+=T(398,275,"ΔT = "+num(r.x,3)+" K");
+ }else if(t==="charles"){
+  const z=Math.max(94,Math.min(176,223-r.y*1.06)), base=225;
+  b+=group("bath",R(88,240,333,10,"#aa9780","#8a765c",2)+P("M103 82V230q0 10 10 10h290q10 0 10-10V82",ink,2,"#fff")+R(106,91,304,144,"#d9f0ec","none",2)+L(106,91,409,91,"#75b5a7",1.5)+R(343,44,10,139,"#fff",ink,2)+L(348,87,348,182,orange,1.9)+O(348,185,6,orange,"none")+T(353,34,"Thermometer")+T(368,211,p.t+" °C")+T(113,137,"Water bath","start")+target(336,38,25,158));
+  b+=group("scale",scaleV(192,65,24,161)+L(181,107,240,107,steel,2)+L(181,201,240,201,steel,2)+D(269,z,269,base)+T(281,(z+base)/2+5,"L","start")+T(203,54,"Ruler")+target(188,61,32,169));
+  b+=group("tube",P("M225 78V219q0 6 6 6t6-6V78",ink,2,"#fff")+R(227,z,8,base-z-2,"#bfdfce","none",1)+R(227,z-5,8,6,"#ba753e",ink,1)+T(248,74,"Open end","start")+T(260,107,"Liquid plug","start")+L(240,z-2,255,110,steel,1)+T(247,236,"Sealed end","start")+target(222,z-10,19,12));
+  b+=T(257,277,"Air column L = "+num(r.y,3)+" mm");
+ }else if(t==="led"){
+  const pos=165+190*(p.d-80)/210;
+  b+=scaleH(65,193,320,12)+group("lamp",O(78,130,23,"#ffe2a4",ink)+R(64,154,28,38,"#b6c9be",ink,2)+T(78,84,"100 W lamp"));
+  b+=group("sensor",R(pos,121,18,18,"#81aa94",ink,2)+L(pos+9,140,pos+9,191)+P("M"+(pos+18)+" 125H419V112")+P("M"+(pos+18)+" 135H460V112")+readout(389,57,"Millivoltmeter",num(r.total,3)+" mV",118)+D(101,170,pos,170)+T((101+pos)/2,164,num(p.d)+" mm")+T(pos+10,102,"LED"));
+
+ }
+ return {caption:a.summary,svg:'<svg viewBox="0 0 540 295" role="img" aria-label="'+escapeHTML(a.summary)+'"><defs><marker id="app-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#568976"/></marker><pattern id="app-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#dbece3" stroke-width="1" fill="none"/></pattern></defs><rect width="540" height="295" fill="#f3faf6"/><rect width="540" height="295" fill="url(#app-grid)" opacity=".6"/>'+b+'</svg>'};
+}
 function showSource(){
  const details=el("source-panel");
  if(!details.open)return;
@@ -219,13 +313,129 @@ function paintPart(){
  const info=a.parts.find(p=>p[0]===partChoice);
  el("part-note").textContent=info?info[2]:"点选部件，查看它在实验中的用途。";
 }
+// The marker operates the model. The underlying handbook figure stays at its original scale.
+const operations={
+ drop:["调落距",25,35],gates:["移下光门",51,72],wire:["加减载荷",70,80],wireHorizontal:["加减载荷",88,65],
+ cell:["调负载",69,80],pendulum:["调摆长",43,46],spring:["加减砝码",46,70],slits:["移动屏",88,35],
+ grating:["选择亮斑",88,35],discharge:["放电计时",22,22],charge:["充电计时",20,58],
+ transformer:["调次级负载",82,48],heater:["调加热时间",22,58],calorimeter:["调加热时间",70,55],
+ boyle:["加减砝码",52,76],charles:["调水浴温度",54,62],led:["移动 LED",62,48]
+};
+function setOperation(){
+ const [action,x,y]=operations[m.figure],f=m.fields[0],button=el("operate-part"),slider=el("operate-range");
+ button.textContent=action+" ↔";button.style.left=x+"%";button.style.top=y+"%";
+ button.title="左右拖动调节，或点击后用方向键微调";
+ el("operate-label").textContent=f.label;
+ for(const prop of ["min","max","step"])slider[prop]=f[prop];
+}
+function operate(value){
+ const input=el("param-0");
+ input.value=value;input.dispatchEvent(new Event("input"));
+}
+document.getElementById("operate-range").addEventListener("input",e=>operate(e.target.value));
+const marker=document.getElementById("sketch");let drag=null;
+marker.addEventListener("pointerdown",e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ drag={id:e.pointerId,x:e.clientX,value:p[m.fields[0].key]};
+ marker.setPointerCapture(e.pointerId);
+});
+marker.addEventListener("pointermove",e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const f=m.fields[0],dx=e.clientX-drag.x;
+ const steps=Math.round(dx*(f.max-f.min)/(Math.max(100,el("sketch").clientWidth*.55)*f.step));
+ operate(Math.min(f.max,Math.max(f.min,drag.value+steps*f.step)));
+});
+marker.addEventListener("lostpointercapture",()=>drag=null);
+document.getElementById("operate-part").onclick=()=>el("operate-range").focus({preventScroll:true});
+function showEffect(r){
+ const special=["pendulum","spring","boyle"].includes(m.figure);
+ el("effect-view").style.display=special?"block":"none";
+ el("live-device").style.display=special?"none":"block";
+ if(!special)el("live-device").innerHTML=sketch(m,p,r).svg;
+
+ const f=m.fields[0],v=p[f.key],range=el("operate-range");
+ range.value=v;el("operate-value").textContent=num(v,4)+" "+f.unit;
+ const kind=m.figure;
+ const line=(x,y,X,Y)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="#366c65" stroke-width="3" fill="none"/>';
+ const dot=(x,y,rad)=>'<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="#397e70"/>';
+ const box=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="#508f82"/>';
+ let shape="",detail="";
+ if(kind==="drop"||kind==="gates"){
+  const bottom=22+50*v/f.max;
+  shape=line(110,14,110,bottom)+line(120,14,230,14)+line(120,bottom,230,bottom)+dot(174,10,5);
+  detail="计时时间 "+num(kind==="drop"?r.t:r.x,3)+" s";
+ }else if(kind==="pendulum"||kind==="spring"){
+  drawOscillation();return;
+ }else if(kind==="boyle"){
+  const area=Math.PI*.008**2, weight=p.mass*9.81/1000, atmospheric=101000*area;
+  const y=40+4*r.v;
+  shape=line(70,20,70,125)+line(70,25,132,25)+box(51,125,50,5)+line(130,15,130,113)+line(170,15,170,113)+line(130,15,170,15)+box(131,16,38,y-16)+box(128,y,44,5)+line(151,y+5,151,y+34)+box(138,y+34,26,6+p.mass/100);
+  const arrow=(x,start,end,color)=>'<path stroke="'+color+'" fill="none" stroke-width="2" d="M'+x+' '+start+'V'+end+'m-3 '+(end>start?-5:5)+'l3 '+(end>start?5:-5)+'l3 '+(end>start?-5:5)+'"/>';
+  const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="11">'+t+'</text>';
+  shape+=arrow(162,y+35,y+5,"#174f95")+label(179,y+24,"大气压力 ↑ "+atmospheric.toFixed(2)+" N");
+  shape+=arrow(143,y-4-r.x*area*1700,y-1,"#803919")+label(178,y-7,"气体压力 ↓ "+(r.x*1000*area).toFixed(2)+" N");
+  shape+=arrow(151,y+43+p.mass/100,y+44+p.mass/100+2*weight,"#803919")+label(179,y+55,"载荷拉力 ↓ "+weight.toFixed(2)+" N");
+  detail="平衡时 · 模拟活塞直径 16 mm · 大气压 101 kPa · 封闭气体 "+num(r.x,4)+" kPa · 体积 "+num(r.v,4)+" mL";
+ }else if(kind==="slits"||kind==="grating"){
+  const gap=kind==="slits"?Math.min(35,4+2*r.y):22;
+  for(let i=-5;i<=5;i++)shape+=dot(180+i*gap,41,kind==="grating"&&Math.abs(i)===v?7:3);
+  detail=kind==="slits"?"条纹间距 "+num(r.y,3)+" mm":"所选级次距中央 "+num(r.dist,3)+" m";
+ }else if(kind==="led"){
+  const x=95+175*v/f.max;
+  shape=dot(65,42,12)+line(82,42,x-8,42)+box(x,32,12,22);
+  detail="LED 净电动势 "+num(r.net,3)+" mV";
+ }else{
+  const signals={wire:["伸长量",r.y,"mm"],wireHorizontal:["伸长量",r.y,"mm"],cell:["端电压",r.y,"V"],
+   charge:["电容电压",r.raw,"V"],discharge:["电容电压",r.raw,"V"],transformer:["效率",r.y,"%"],
+   heater:["温升",r.x,"K"],calorimeter:["温升",r.x,"K"],boyle:["气体体积",r.v,"mL"],charles:["气柱长度",r.y,"mm"]};
+  const [name,val,unit]=signals[kind];
+  const key=({heater:"x",calorimeter:"x",boyle:"v",charge:"raw",discharge:"raw"})[kind]||"y";
+  const peak=Math.max(...Array.from({length:31},(_,i)=>m.calc({...p,[f.key]:f.min+(f.max-f.min)*i/30},1)[key]));
+  shape=line(28,59,332,59)+box(28,27,Math.max(1,Math.min(304,300*val/(peak||1))),23);
+  detail=name+" "+num(val,4)+" "+unit;
+ }
+ if(special)el("effect-view").innerHTML=shape;el("effect-view").setAttribute("aria-label",detail);
+ el("effect-reading").textContent="模拟观察 · "+detail;
+}
+let started=null,elapsed=0,frame=0;
+function resetWatch(){
+ cancelAnimationFrame(frame);started=null;elapsed=0;el("watch").textContent="启动停表";
+}
+function drawOscillation(){
+ const t=elapsed+(started===null?0:(performance.now()-started)/1000);
+ const period=Math.sqrt(m.calc(p,1).y),cycles=t/period;
+ const wave=Math.sin(2*Math.PI*cycles),isPendulum=m.figure==="pendulum";
+ const length=isPendulum?55+46*p.l:42+65*p.m/p.k*12;
+ const angle=.13*wave;
+ const x=isPendulum?125+length*Math.sin(angle):125;
+ const y=isPendulum?14+length*Math.cos(angle):14+length+12*wave;
+ const pinY=14+length+(isPendulum?9:14);
+ let body='<path d="M55 138V12H128" fill="none" stroke="#55666b" stroke-width="4"/>';
+ if(isPendulum)body+='<path d="M125 14L'+x+' '+y+'" stroke="#385c52"/><circle cx="'+x+'" cy="'+y+'" r="7" fill="#397e70"/>';
+ else body+='<polyline points="'+Array.from({length:17},(_,i)=>(125+(i%2?6:-6))+','+(14+(y-14)*i/16)).join(' ')+'" stroke="#385c52" fill="none"/><rect x="112" y="'+y+'" width="26" height="14" fill="#397e70"/>';
+ const pinX=isPendulum?125:144;
+ body+='<path d="M'+pinX+' '+(pinY+14)+'v-14" stroke="#a34422" stroke-width="2"/><text x="161" y="'+(pinY+10)+'" font-size="13">pin · '+Math.floor(cycles)+' 次完整振动</text>';
+ el("effect-view").innerHTML=body;el("seconds").textContent=t.toFixed(2)+" s";
+ el("effect-reading").textContent="从平衡位置开始，同方向再次经过定位针计一次。周期 T = "+num(period,4)+" s";
+ if(started!==null){cancelAnimationFrame(frame);frame=requestAnimationFrame(drawOscillation);}
+}
+document.getElementById("watch").onclick=()=>{
+ if(started===null){started=performance.now();el("watch").textContent="停止停表";}
+ else{elapsed+=(performance.now()-started)/1000;started=null;cancelAnimationFrame(frame);el("watch").textContent="继续计时";}
+ drawOscillation();
+};
+document.getElementById("zero").onclick=()=>{resetWatch();drawOscillation();};
 function setApparatus(){
+ resetWatch();
+ const timed=["pendulum","spring"].includes(m.figure);
+ el("watch-tools").hidden=!timed;
+ const tall=timed||m.figure==="boyle";
+ el("effect-view").setAttribute("viewBox",tall?"0 0 360 165":"0 0 360 84");
+ el("effect-view").style.maxHeight=tall?"260px":"90px";
+ setOperation();
  partChoice=null;
  const a=apparatus[m.figure];
  const [key,credit]=a.refs[0];
- const original=el("apparatus-original");
- original.src="data:image/png;base64,"+handbookAssets[key];
- original.alt=m.name+" · "+credit;
  el("figure-note").textContent=credit+(m.figure==="heater"?" · 左图为金属块":m.figure==="calorimeter"?" · 右图为水量热器":"");
  el("lab-purpose").innerHTML=purposeByFigure[m.figure].map((v,i)=>"<dt style='font-weight:bold;margin-top:.5em'>"+["实验目的","主动改变或选取","直接测量与记录","由读数求得"][i]+"</dt><dd style='margin:0'>"+escapeHTML(v)+"</dd>").join("");
  el("parts").innerHTML=a.parts.map(([k,label])=>'<button type="button" data-part="'+k+'" aria-pressed="false">'+escapeHTML(label)+'</button>').join("");
@@ -336,7 +546,7 @@ function selectMode(id){
  p=Object.fromEntries(m.fields.map(f=>[f.key,Math.max(f.min,Math.min(f.max,state.fields[modeKey]?.[f.key]??f.value))]));
  el("params").innerHTML=m.fields.map((f,i)=>'<div class="param"><label for="param-'+i+'">'+escapeHTML(f.label)+'</label><output id="out-'+i+'" for="param-'+i+'"></output><input id="param-'+i+'" type="range" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+p[f.key]+'" aria-label="'+escapeHTML(f.label)+'"></div>').join("");
  m.fields.forEach((f,i)=>el("param-"+i).addEventListener("input",e=>{
-   p[f.key]=Number(e.target.value);state.fields[modeKey]={...p};
+   resetWatch();p[f.key]=Number(e.target.value);state.fields[modeKey]={...p};
    if(i>0) status("已切换固定条件；各组数据独立保留。");
    else status("");
    persist();render();
@@ -415,7 +625,7 @@ function chart(rows,now){
  el("analysis").innerHTML="<div>"+escapeHTML(rule)+"</div>"+(message?"<div><strong>"+escapeHTML(message)+"</strong></div>":"");
 }
 function render(){
- const rows=currentRows(),r=latest();
+ const rows=currentRows(),r=latest();showEffect(r);
  m.fields.forEach((f,i)=>{el("out-"+i).textContent=num(p[f.key])+" "+f.unit;el("param-"+i).setAttribute("aria-valuetext",num(p[f.key])+" "+f.unit);});
  el("reading").innerHTML=m.cols.map(c=>'<span>'+escapeHTML(c.label)+' <strong>'+num(r[c.k])+'</strong></span>').join("");
 
