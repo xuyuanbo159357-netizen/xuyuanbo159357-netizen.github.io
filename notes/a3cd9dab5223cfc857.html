@@ -27,7 +27,7 @@
 <h3 id="h-2cdfdd9481697192d1">不确定度 / Uncertainties</h3>
 <p>始温、终温不确定度按差值规则合成。若各为 <span class="math inline">\(0.2\,{}^\circ\mathrm C\)</span> 且题目采用最大不确定度，<span class="math inline">\(u(\Delta T)=0.4\,\mathrm K\)</span>。使用保温、搅拌或改善探头热接触，并在断电后观察探头达到可信峰值，减少散热和读数滞后的影响。</p>
 <h3 id="h-5913166a7f24243a27">作图 / Graphing</h3>
-<p>可画 <span class="math inline">\(\Delta T\)</span> 对 <span class="math inline">\(E\)</span>，当样品吸热近似等于输入电能时，斜率 <span class="math inline">\(S=1/(mc)\)</span>。也可反置坐标得到 <span class="math inline">\(S=mc\)</span>。若后段斜率逐渐变小，检查热损失是否随样品与室温的温差增大。</p>
+<p>横轴为温升 <span class="math inline">\(\Delta T\)</span>（K），纵轴为输入电能 <span class="math inline">\(E\)</span>（J）。忽略散热时，<span class="math inline">\(E=mc\Delta T\)</span>，直线斜率 <span class="math inline">\(S=mc\)</span>（J/K），故 <span class="math inline">\(c=S/m\)</span>。</p>
 <h3 id="h-fbd5dfa92b82ae64fd">样例数据 / Worked data</h3>
 <p><strong>教学模拟数据。</strong> 手册 pp. 75–77 描述方法，未给完整读数表。此例取 <span class="math inline">\(m=1.000\,\mathrm{kg}\)</span>、<span class="math inline">\(V=12.0\,\mathrm V\)</span>、<span class="math inline">\(I=2.00\,\mathrm A\)</span>。用于练习求 <span class="math inline">\(c\)</span>，不当作实测。</p>
 <table>
@@ -72,8 +72,8 @@
 </tr>
 </tbody>
 </table>
-<a class="image-link" href="/media/d80117bfe190c83cd8.png" target="_blank"><img alt="RP08-graphs" decoding="async" loading="lazy" src="/media/d80117bfe190c83cd8.png" style="max-width:min(100%,1000px)"/></a>
-<p><strong>结论 / Conclusion。</strong> 模拟图斜率约 <span class="math inline">\(1.04\,\mathrm{K\,kJ^{-1}}\)</span>。把它换成 <span class="math inline">\(1.04\times10^{-3}\,\mathrm{K\,J^{-1}}\)</span>，代入 <span class="math inline">\(c=1/(mS)\)</span> 得 <span class="math inline">\(c\approx960\,\mathrm{J\,kg^{-1}\,K^{-1}}\)</span>。实测时若散热和容器吸热使温升偏小，直接使用全部电能会高估 <span class="math inline">\(c\)</span>。</p>
+<a class="image-link" href="/media/rp08-energy-vs-temperature.png" target="_blank"><img alt="RP08-graphs" decoding="async" loading="lazy" src="/media/rp08-energy-vs-temperature.png" style="max-width:min(100%,1000px)"/></a>
+<p><strong>结论 / Conclusion。</strong> 由表中数据，温升 <span class="math inline">\(10.0\,\mathrm K\)</span> 对应输入 <span class="math inline">\(9600\,\mathrm J\)</span>，斜率为 <span class="math inline">\(960\,\mathrm{J\,K^{-1}}\)</span>。除以样品质量 <span class="math inline">\(1.000\,\mathrm{kg}\)</span>，得到 <span class="math inline">\(c=960\,\mathrm{J\,kg^{-1}\,K^{-1}}\)</span>。实测时若散热和容器吸热使温升偏小，直接使用全部电能会高估 <span class="math inline">\(c\)</span>。</p>
 <h2 id="h-e338a3bf9c7062a237">安全与易失分点 / Safety and common pitfalls</h2>
 <p>热量传给容器、加热器或空气时，试样温升比理想值小，直接把全部输入能量算给试样会使 <span class="math inline">\(c\)</span> 偏大。保温、改善热接触，或在题设给出条件时修正容器吸热或散热。加热器按规定放置，断电待冷后处理。</p>
 <h2 id="h-1c33e72dd60e1eee99">英文复述 / English recall</h2>

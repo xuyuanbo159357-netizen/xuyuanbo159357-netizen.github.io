@@ -103,11 +103,11 @@ B("变压器效率","Efficiency of a transformer","改变负载，比较输入�
 "Which ratio gives the efficiency of a transformer?",["Secondary voltage / primary voltage","Secondary current / primary current","Primary power / secondary power","Secondary real power / primary real power"],3,"效率等于有用输出有功功率／输入有功功率。",[
 M("效率—负载",[F("i","次级电流 Iₛ",.10,3.50,.05,1,"A"),F("core","铁芯功率损耗",.5,3,.1,1.5,"W"),F("r","等效绕组电阻",.30,1.50,.05,.65,"Ω")],[C("x","Iₛ / A"),C("vp","Vₚ / V"),C("ip","Iₚ / A"),C("vs","Vₛ / V"),C("input","Pᵢₙ / W"),C("out","Pₒᵤₜ / W"),C("y","η / %")],(p,z)=>{let out=6*p.i;let input=(out+p.core+p.i*p.i*p.r)*z;return {x:p.i,vp:12,ip:input/12,vs:6,input,out,y:100*out/input};},"Iₛ / A","η / %","Pₒᵤₜ = 6.0Iₛ · Pᵢₙ = Pₒᵤₜ + P铁芯 + Iₛ²R。看曲线是否在中等负载出现峰值。",null,"transformer")]),
 B("电加热法测比热容","Specific heat capacity by electrical heating","用输入电能和温升反推试样比热容。",
-["称量试样，插入加热器与温度计，做好保温；电压表跨接加热器。","同时开始通电与计时；改变加热时间，记录 V、I、t 和温升。","功率近似恒定时用 E = VIt，画温升对输入能量图。模拟将所选比例的电能视为散失。"],
+["称量试样，插入加热器与温度计，做好保温；电压表跨接加热器。","同时开始通电与计时；改变加热时间，记录 V、I、t 和温升。","功率近似恒定时用 E = VIt，以温升为横轴、输入能量为纵轴作图。模拟将所选比例的电能视为散失。"],
 "忽略散热会把全部电能都当作试样吸收的热量。实际温升较小，算出的比热容偏大。",
 "Heat loss makes the measured temperature rise smaller, so the calculated specific heat capacity is too high.","散热使测到的温升变小，因此算出的比热容偏大。",
 "A student neglects heat loss and uses c = VIt/(mΔT). How does heat loss affect the calculated c?",["It is too high","It is too low","It is unchanged","It becomes zero"],0,"因为实测温升偏小，而分子仍用全部电能，所以 c 偏大。",[
-M("金属块与保温层",[F("t","加热时间 t",60,540,30,240,"s"),F("m","金属块质量 m",.45,1.80,.05,1,"kg"),F("loss","模型中散失电能的比例",0,30,1,0,"%")],[C("t","t / s"),C("x","E / kJ"),C("y","ΔT / K")],(p,z)=>{let e=60*p.t/1000;return {t:p.t,x:e,y:1000*e*(1-p.loss/100)/(p.m*900)*z};},"E / kJ","ΔT / K","模拟：12 V × 5 A；材料真值 c = 900 J/(kg·K)",(s,b,p)=>"忽略散热时，c ≈ "+num(1000/(p.m*s),3)+" J/(kg·K)","heater")]),
+M("金属块与保温层",[F("t","加热时间 t",60,540,30,240,"s"),F("m","金属块质量 m",.45,1.80,.05,1,"kg"),F("loss","模型中散失电能的比例",0,30,1,0,"%")],[C("t","t / s"),C("x","ΔT / K"),C("y","E / J")],(p,z)=>{let e=60*p.t/1000;return {t:p.t,x:1000*e*(1-p.loss/100)/(p.m*900)*z,y:1000*e};},"ΔT / K","E / J","模拟：12 V × 5 A；材料真值 c = 900 J/(kg·K)",(s,b,p)=>"忽略散热时，c ≈ "+num(s/p.m,3)+" J/(kg·K)","heater")]),
 B("波义耳与查理定律","Boyle’s law and Charles’s law","固定一种状态量，观察另外两种状态量的关系。",
 ["波义耳实验：密封一定量的气体，改变体积后等温度恢复，再读绝对压强。","查理实验：用可移动液塞封住均匀管内的气体，改变水浴温度；热平衡后同时读气柱长度和温度。","检查图线是否与模型相符。留意漏气、连接管死体积、活塞摩擦、热平衡和零点。"],
 "查理定律的正比关系必须用 K；波义耳实验必须用绝对压强。",
@@ -128,7 +128,7 @@ const verticalWire=labs[1].modes[0];
 labs[1].modes.push({...verticalWire,name:"水平线与滑轮",figure:"wireHorizontal"});
 const blockMode=labs[7].modes[0];
 labs[7].modes.push({...blockMode,name:"水量热器",figure:"calorimeter",fields:[blockMode.fields[0],F("m","量热器中水的质量 m",.10,.70,.02,.30,"kg"),blockMode.fields[2]],
- calc:(p,z)=>{const e=60*p.t/1000;return {t:p.t,x:e,y:1000*e*(1-p.loss/100)/(p.m*4200)*z};},
+ calc:(p,z)=>{const e=60*p.t/1000;return {t:p.t,x:1000*e*(1-p.loss/100)/(p.m*4200)*z,y:1000*e};},
  rule:"模拟：12 V × 5 A；水的比热容 = 4200 J/(kg·K)。容器吸热并入模型损失比例。"});
 
 const G=(x,y,s,align="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="#45675b" font-size="13" font-family="system-ui">'+s+'</text>';
@@ -244,7 +244,14 @@ const el=id=>document.getElementById(id);
 const key="oxfordaqa-u5-handbook-v2";
 function readStore(){try{return JSON.parse(localStorage.getItem(key))||{};}catch{return {};}}
 const stored=readStore();
-const state={rp01Method:stored.rp01Method===0?0:1,modes:stored.modes||{},fields:stored.fields||{},rows:stored.rows||{},answers:stored.answers||{},charts:stored.charts||{},noise:!!stored.noise};
+if(stored.heatAxes!==2){
+ for(const [key,rows] of Object.entries(stored.rows||{})){
+  if(/^7:[01]\|/.test(key)&&Array.isArray(rows)){
+   for(const row of rows){const energyKJ=row.x;row.x=row.y;row.y=1000*energyKJ;}
+  }
+ }
+}
+const state={heatAxes:2,rp01Method:stored.rp01Method===0?0:1,modes:stored.modes||{},fields:stored.fields||{},rows:stored.rows||{},answers:stored.answers||{},charts:stored.charts||{},noise:!!stored.noise};
 let index=0, active, m, p, modeIndex, modeKey;
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
 const labId=i=>"RP"+String(i+1).padStart(2,"0");
@@ -401,7 +408,7 @@ function chart(rows,now){
  el("chart-key").textContent=keyLabel;
  const rule=raw?(m.figure==="charge"?"充电：V = V∞[1 − exp(−t/RC)]":"放电：V = V₀ exp(−t/RC)"):m.rule;
  let message="";
- if(modelFit){const [s,b]=modelFit;message="拟合斜率 "+num(s,4)+" · 截距 "+num(b,4)+"。"+m.fit(s,b,p);}
+ if(modelFit){const [s,b]=modelFit;message="拟合斜率 "+num(s,4)+(index===7?" J/K":"")+" · 截距 "+num(b,4)+"。"+m.fit(s,b,p);}
  else if(m.fit&&!raw)message="记录至少两个不同设定的读数，即可查看拟合斜率和结果。";
  else if(raw)message="切换到对数图，可用斜率求时间常量。";
  else if(m.figure==="transformer"){const peak=series.reduce((a,b)=>b.y>a.y?b:a);message="模型范围内效率最高约 "+num(peak.y,3)+"%，对应 Iₛ ≈ "+num(peak.x,3)+" A。";}
