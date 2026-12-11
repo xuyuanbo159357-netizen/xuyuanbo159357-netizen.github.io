@@ -18,6 +18,7 @@
   }
   const initialSidebarState=readSidebarState();
   let navigationReady=false,sidebarSaveTimer;
+  let activeCollectionFolders=[];
   function folderDetails(details,key,fallback){
     details.dataset.navFolder=key;
     details.open=initialSidebarState&&Object.hasOwn(initialSidebarState.folders,key)?!!initialSidebarState.folders[key]:fallback;
@@ -35,6 +36,9 @@
     if(saved)document.querySelectorAll('#navigation details[data-nav-folder]').forEach(d=>{
       if(Object.hasOwn(saved.folders,d.dataset.navFolder))d.open=!!saved.folders[d.dataset.navFolder];
     });
+    for(const key of activeCollectionFolders){
+      document.querySelector(`#navigation details[data-nav-folder="collection:${key}"]`).open=true;
+    }
     requestAnimationFrame(()=>{
       if(saved&&sidebar)sidebar.scrollTop=Math.max(0,Number(saved.scrollTop)||0);
       else document.querySelector('#navigation a[aria-current]')?.scrollIntoView({block:'nearest'});
@@ -58,17 +62,79 @@
       details.append(branch(children,folder,level+1));frag.append(details);
     }return frag;
   }
-  fetch('/assets/catalog.json?v=knowledge-prose-20261209').then(r=>r.json()).then(data=>{
+  function containsPath(path,prefix){
+    return path===prefix || path.startsWith(prefix+'/');
+  }
+  function collectionTree(collections){
+    const root=new Map();
+    for(const collection of collections){
+      let level=root;
+      for(const [index,item] of collection.path.entries()){
+        if(!level.has(item.id))level.set(item.id,{...item,children:new Map(),collection:null});
+        const current=level.get(item.id);
+        level=current.children;
+        if(index===collection.path.length-1)current.collection=collection;
+      }
+    }
+    return root;
+  }
+  function collectionBranch(collection,navigation){
+    const {sourcePrefix,home,units,path}=collection;
+    const overview=E('a',null,'总览 / Overview');overview.href=home;
+    if(location.pathname===home)overview.setAttribute('aria-current','page');
+    navigation.append(overview);
+    const items=catalog.filter(n=>containsPath(n.folder,sourcePrefix) && n.url!==home);
+    for(const {id,label} of units){
+      const key=sourcePrefix+'/'+id;
+      const notes=items.filter(n=>containsPath(n.folder,key));
+      if(!notes.length)continue;
+      const unit=folderDetails(E('details'),key,containsPath(page.source,key));
+      unit.append(E('summary',null,id+' · '+label),branch(notes,key));
+      navigation.append(unit);
+    }
+    const remaining=items.filter(n=>!units.some(({id})=>containsPath(n.folder,sourcePrefix+'/'+id)));
+    navigation.append(branch(remaining,sourcePrefix));
+    if(!containsPath(page.source,sourcePrefix))return;
+    const breadcrumb=document.querySelector('main .breadcrumb');
+    if(!breadcrumb || breadcrumb.dataset.collection)return;
+    const directory=E('a',null,'学习目录');
+    directory.href='/knowledge.html#collection-'+path.map(item=>item.id).join('-');
+    const folder=breadcrumb.textContent.startsWith(sourcePrefix)
+      ? breadcrumb.textContent.slice(sourcePrefix.length).replace(/^\//,'') : '';
+    const trail=path.map(item=>item.label).join(' / ');
+    breadcrumb.replaceChildren(directory,document.createTextNode(' / '+trail+(folder?' / '+folder.replaceAll('/',' / '):'')));
+  }
+  function renderCollections(tree,navigation,base='',expanded=false){
+    for(const item of tree.values()){
+      const key=base ? base+'/'+item.id : item.id;
+      const current=item.collection && containsPath(page.source,item.collection.sourcePrefix);
+      const details=folderDetails(E('details'), 'collection:'+key, expanded || current);
+      details.append(E('summary',null,item.label));
+      if(item.collection)collectionBranch(item.collection,details);
+      if(item.children.size)renderCollections(item.children,details,key,expanded);
+      navigation.append(details);
+    }
+  }
+  function readJson(url){
+    return fetch(url).then(response=>{
+      if(!response.ok)throw new Error('Unable to read '+url);
+      return response.json();
+    });
+  }
+  Promise.all([
+    readJson('/assets/catalog.json?v=knowledge-directory-20261211'),
+    readJson('/assets/knowledge-collections.json?v=knowledge-directory-20261211'),
+  ]).then(([data,registry])=>{
     catalog=data; const nav=document.querySelector('#navigation');nav.replaceChildren();
-    const top=E('a',null,'首页 / Start here');top.href='/knowledge.html';nav.append(top);
+    const top=E('a',null,'学习目录 / Learning directory');top.href='/knowledge.html';nav.append(top);
     const maps=E('a',null,'知识谱系图 / Knowledge maps');maps.href='/maps.html';nav.append(maps);
     const graph=E('a',null,'笔记关系图 / Relationships');graph.href='/graph.html';nav.append(graph);
-    const prefix='A-level 物理/AQA（OxfordAQA 9630）';
-    const general=catalog.filter(n=>n.folder===prefix);general.forEach(n=>nav.append(link(n)));
-    for(const u of ['U1','U2','U3','U4','U5']){
-      const d=E('details'),s=E('summary',null,u+' · '+({U1:'力学、材料与原子',U2:'电学、波与粒子',U3:'场及其影响',U4:'能量与能源',U5:'实验与数据分析'}[u]));
-      folderDetails(d,prefix+'/'+u,page.unit===u);d.append(s,branch(catalog.filter(n=>n.unit===u),prefix+'/'+u));nav.append(d);
+    const current=registry.collections.find(c=>containsPath(page.source,c.sourcePrefix));
+    if(current){
+      const ids=current.path.map(item=>item.id);
+      activeCollectionFolders=ids.map((_,index)=>ids.slice(0,index+1).join('/'));
     }
+    renderCollections(collectionTree(registry.collections),nav,'',!current && registry.collections.length===1);
     restoreSidebarState();
   }).catch(()=>document.querySelector('#navigation').textContent='目录加载失败，请刷新 / Reload to load contents');
   let timer;

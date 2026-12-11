@@ -3,6 +3,11 @@
 
 
 /* Heading hierarchy for the physics knowledge pages. */
+.knowledge-collections { margin: 1.4rem 0 2rem; }
+.knowledge-collections ul { list-style: none; margin: .4rem 0; padding: 0; }
+.knowledge-collections li { margin: .3rem 0; font-weight: 650; }
+.knowledge-collections li > ul { padding-inline-start: 1.25rem; border-inline-start: 1px solid #cad7e3; }
+.knowledge-collections a { display: inline-block; padding: .4rem .65rem; border: 1px solid #cad7e3; border-radius: .45rem; background: #edf3f8; }
 body.physics-knowledge main { overflow-wrap: anywhere; }
 body.physics-knowledge main h1 { font-size: clamp(1.7rem, 2.4vw, 2rem); font-weight: 800; line-height: 1.24; }
 body.physics-knowledge main h2 { font-size: clamp(1.38rem, 1.9vw, 1.58rem); font-weight: 750; line-height: 1.30; }

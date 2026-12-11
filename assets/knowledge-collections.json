@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "path": [
+        {"id": "alevel", "label": "Alevel", "folder": "Alevel"},
+        {"id": "physics", "label": "物理", "folder": "物理"},
+        {"id": "aqa", "label": "AQA（OxfordAQA 9630）", "folder": "aqa"}
+      ],
+      "qualification": "OxfordAQA International AS and A-level Physics (9630)",
+      "sourcePrefix": "A-level 物理/AQA（OxfordAQA 9630）",
+      "overviewSource": "A-level 物理/AQA（OxfordAQA 9630）/00 OxfordAQA知识库 - Physics.md",
+      "home": "/notes/b7de3d966e8b42fe9b.html",
+      "units": [
+        {"id": "U1", "label": "力学、材料与原子"},
+        {"id": "U2", "label": "电学、波与粒子"},
+        {"id": "U3", "label": "场及其影响"},
+        {"id": "U4", "label": "能量与能源"},
+        {"id": "U5", "label": "实验与数据分析"}
+      ]
+    }
+  ]
+}
