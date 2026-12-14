@@ -3,12 +3,17 @@
   const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
   const dialog=document.querySelector('#search-dialog'), input=document.querySelector('#search-input');
   let catalog=[];
+  let navigationSource=page.source;
+  function pairedQuestionSource(source){
+    if(!source?.includes('/06 真题练习/按试卷/') || !source.endsWith(' 答案.md'))return null;
+    return source.replace(/ 答案\.md$/,' 题目.md');
+  }
   const openSearch=()=>{dialog.showModal();input.focus()};
   document.querySelector('#search-open').onclick=openSearch;
   document.querySelector('#search-close').onclick=()=>dialog.close();
   document.querySelector('#menu').onclick=()=>document.body.classList.toggle('menu-open');
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();openSearch()}});
-  function link(n){const a=E('a',null,n.title);a.href=n.url;if(n.source===page.source)a.setAttribute('aria-current','page');return a}
+  function link(n){const a=E('a',null,n.title);a.href=n.url;if(n.source===navigationSource)a.setAttribute('aria-current','page');return a}
   const sidebar=document.querySelector('#sidebar'), sidebarStateKey='oxfordaqa-sidebar-state-v1';
   function readSidebarState(){
     try{
@@ -121,11 +126,49 @@
       return response.json();
     });
   }
+  async function showQuestionOnMarkScheme(){
+    if(!pairedQuestionSource(page.source))return;
+    const heading=document.querySelector('main h1');
+    const backLink=[...document.querySelectorAll('main a.internal-link')].find(
+      a=>a.textContent.trim()==='返回题目 / Back to question'
+    );
+    if(!heading || !backLink)return;
+    const url=new URL(backLink.href,location.href);
+    if(url.origin!==location.origin || !/^\/notes\/[a-f0-9]+\.html$/.test(url.pathname))return;
+    const response=await fetch(url.pathname);
+    if(!response.ok)return;
+    const question=new DOMParser().parseFromString(await response.text(),'text/html');
+    const images=[...question.querySelectorAll('main img[alt*="-QP-"]')];
+    if(!images.length)return;
+    const section=E('section','practice-question-images');
+    section.append(E('h2',null,'题目图片 / Question images'));
+    for(const original of images){
+      const src=original.getAttribute('src');
+      if(!src)continue;
+      const link=E('a','image-link');
+      link.href=src;
+      link.target='_blank';
+      link.rel='noopener';
+      const image=E('img');
+      image.src=src;
+      image.alt=original.alt;
+      image.decoding='async';
+      image.style.maxWidth=original.style.maxWidth;
+      link.append(image);
+      section.append(link);
+    }
+    heading.insertAdjacentElement('afterend',section);
+  }
+  showQuestionOnMarkScheme().catch(()=>{ /* The original question link remains available. */ });
   Promise.all([
     readJson('/assets/catalog.json?v=knowledge-directory-20261211'),
     readJson('/assets/knowledge-collections.json?v=knowledge-directory-20261211'),
   ]).then(([data,registry])=>{
-    catalog=data; const nav=document.querySelector('#navigation');nav.replaceChildren();
+    const sources=new Set(data.map(note=>note.source));
+    const question=pairedQuestionSource(page.source);
+    if(sources.has(question))navigationSource=question;
+    catalog=data.filter(note=>!sources.has(pairedQuestionSource(note.source)));
+    const nav=document.querySelector('#navigation');nav.replaceChildren();
     const top=E('a',null,'学习目录 / Learning directory');top.href='/knowledge.html';nav.append(top);
     const maps=E('a',null,'知识谱系图 / Knowledge maps');maps.href='/maps.html';nav.append(maps);
     const graph=E('a',null,'笔记关系图 / Relationships');graph.href='/graph.html';nav.append(graph);
