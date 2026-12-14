@@ -126,40 +126,6 @@
       return response.json();
     });
   }
-  async function showQuestionOnMarkScheme(){
-    if(!pairedQuestionSource(page.source))return;
-    const heading=document.querySelector('main h1');
-    const backLink=[...document.querySelectorAll('main a.internal-link')].find(
-      a=>a.textContent.trim()==='返回题目 / Back to question'
-    );
-    if(!heading || !backLink)return;
-    const url=new URL(backLink.href,location.href);
-    if(url.origin!==location.origin || !/^\/notes\/[a-f0-9]+\.html$/.test(url.pathname))return;
-    const response=await fetch(url.pathname);
-    if(!response.ok)return;
-    const question=new DOMParser().parseFromString(await response.text(),'text/html');
-    const images=[...question.querySelectorAll('main img[alt*="-QP-"]')];
-    if(!images.length)return;
-    const section=E('section','practice-question-images');
-    section.append(E('h2',null,'题目图片 / Question images'));
-    for(const original of images){
-      const src=original.getAttribute('src');
-      if(!src)continue;
-      const link=E('a','image-link');
-      link.href=src;
-      link.target='_blank';
-      link.rel='noopener';
-      const image=E('img');
-      image.src=src;
-      image.alt=original.alt;
-      image.decoding='async';
-      image.style.maxWidth=original.style.maxWidth;
-      link.append(image);
-      section.append(link);
-    }
-    heading.insertAdjacentElement('afterend',section);
-  }
-  showQuestionOnMarkScheme().catch(()=>{ /* The original question link remains available. */ });
   Promise.all([
     readJson('/assets/catalog.json?v=knowledge-directory-20261211'),
     readJson('/assets/knowledge-collections.json?v=knowledge-directory-20261211'),
