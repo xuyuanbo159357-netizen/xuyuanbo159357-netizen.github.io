@@ -4,6 +4,7 @@
   const dialog=document.querySelector('#search-dialog'), input=document.querySelector('#search-input');
   let catalog=[];
   let navigationSource=page.source;
+  let syllabus;
   function pairedQuestionSource(source){
     if(!source?.includes('/06 真题练习/按试卷/') || !source.endsWith(' 答案.md'))return null;
     return source.replace(/ 答案\.md$/,' 题目.md');
@@ -23,7 +24,7 @@
   }
   const initialSidebarState=readSidebarState();
   let navigationReady=false,sidebarSaveTimer;
-  let activeCollectionFolders=[];
+  const activeFolderKeys=new Set();
   function folderDetails(details,key,fallback){
     details.dataset.navFolder=key;
     details.open=initialSidebarState&&Object.hasOwn(initialSidebarState.folders,key)?!!initialSidebarState.folders[key]:fallback;
@@ -38,12 +39,11 @@
   function scheduleSidebarSave(){if(navigationReady){clearTimeout(sidebarSaveTimer);sidebarSaveTimer=setTimeout(saveSidebarState,80);}}
   function restoreSidebarState(){
     const saved=readSidebarState();navigationReady=false;
-    if(saved)document.querySelectorAll('#navigation details[data-nav-folder]').forEach(d=>{
-      if(Object.hasOwn(saved.folders,d.dataset.navFolder))d.open=!!saved.folders[d.dataset.navFolder];
+    document.querySelectorAll('#navigation details[data-nav-folder]').forEach(details=>{
+      const key=details.dataset.navFolder;
+      if(activeFolderKeys.has(key))details.open=true;
+      else if(saved && Object.hasOwn(saved.folders,key))details.open=!!saved.folders[key];
     });
-    for(const key of activeCollectionFolders){
-      document.querySelector(`#navigation details[data-nav-folder="collection:${key}"]`).open=true;
-    }
     requestAnimationFrame(()=>{
       if(saved&&sidebar)sidebar.scrollTop=Math.max(0,Number(saved.scrollTop)||0);
       else document.querySelector('#navigation a[aria-current]')?.scrollIntoView({block:'nearest'});
@@ -70,6 +70,38 @@
   function containsPath(path,prefix){
     return path===prefix || path.startsWith(prefix+'/');
   }
+  function unitNavigation(notes,base,chapters){
+    if(!chapters?.length)return branch(notes,base);
+    const byPath=new Map(notes.map(note=>[note.source.slice(base.length+1),note]));
+    const used=new Set();
+    function syllabusEntry(entry){
+      const note=byPath.get(entry.note);
+      if(!note)return null;
+      used.add(note);
+      const topics=entry.topics.map(path=>byPath.get(path)).filter(Boolean);
+      topics.forEach(topic=>used.add(topic));
+      const sections=(entry.sections||[]).map(syllabusEntry).filter(Boolean);
+      const isCurrent=note.source===navigationSource || topics.some(topic=>topic.source===navigationSource);
+      const active=isCurrent || sections.some(section=>section.active);
+      const key=base+'/syllabus/'+entry.code;
+      if(active)activeFolderKeys.add(key);
+      const details=folderDetails(E('details','syllabus-heading'),key,active);
+      const overview=link(note);
+      overview.textContent='考纲要求 / Specification';
+      details.append(E('summary',null,note.title),overview);
+      sections.forEach(section=>details.append(section.details));
+      topics.forEach(topic=>details.append(link(topic)));
+      return {details,active};
+    }
+    const headings=chapters.map(syllabusEntry).filter(Boolean);
+    if(headings.some(heading=>heading.active))activeFolderKeys.add(base);
+    const section=document.createDocumentFragment();
+    const rest=notes.filter(note=>!used.has(note));
+    rest.filter(note=>note.folder===base).forEach(note=>section.append(link(note)));
+    headings.forEach(heading=>section.append(heading.details));
+    section.append(branch(rest.filter(note=>note.folder!==base),base));
+    return section;
+  }
   function collectionTree(collections){
     const root=new Map();
     for(const collection of collections){
@@ -94,7 +126,8 @@
       const notes=items.filter(n=>containsPath(n.folder,key));
       if(!notes.length)continue;
       const unit=folderDetails(E('details'),key,containsPath(page.source,key));
-      unit.append(E('summary',null,id+' · '+label),branch(notes,key));
+      const chapters=syllabus?.sourcePrefix===sourcePrefix ? syllabus.units[id] : null;
+      unit.append(E('summary',null,id+' · '+label),unitNavigation(notes,key,chapters));
       navigation.append(unit);
     }
     const remaining=items.filter(n=>!units.some(({id})=>containsPath(n.folder,sourcePrefix+'/'+id)));
@@ -129,7 +162,9 @@
   Promise.all([
     readJson('/assets/catalog.json?v=knowledge-directory-20261211'),
     readJson('/assets/knowledge-collections.json?v=knowledge-directory-20261211'),
-  ]).then(([data,registry])=>{
+    readJson('/assets/oxfordaqa-syllabus-nav.json?v=20261215').catch(()=>null),
+  ]).then(([data,registry,outline])=>{
+    syllabus=outline;
     const sources=new Set(data.map(note=>note.source));
     const question=pairedQuestionSource(page.source);
     if(sources.has(question))navigationSource=question;
@@ -141,7 +176,7 @@
     const current=registry.collections.find(c=>containsPath(page.source,c.sourcePrefix));
     if(current){
       const ids=current.path.map(item=>item.id);
-      activeCollectionFolders=ids.map((_,index)=>ids.slice(0,index+1).join('/'));
+      ids.forEach((_,index)=>activeFolderKeys.add('collection:'+ids.slice(0,index+1).join('/')));
     }
     renderCollections(collectionTree(registry.collections),nav,'',!current && registry.collections.length===1);
     restoreSidebarState();
