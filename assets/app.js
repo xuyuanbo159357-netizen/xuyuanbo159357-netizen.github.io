@@ -12,7 +12,19 @@
   const openSearch=()=>{dialog.showModal();input.focus()};
   document.querySelector('#search-open').onclick=openSearch;
   document.querySelector('#search-close').onclick=()=>dialog.close();
-  document.querySelector('#menu').onclick=()=>document.body.classList.toggle('menu-open');
+  const menu=document.querySelector('#menu');
+  menu.setAttribute('aria-controls','sidebar');
+  menu.setAttribute('aria-expanded','false');
+  menu.onclick=()=>{
+    const opened=document.body.classList.toggle('menu-open');
+    menu.setAttribute('aria-expanded',String(opened));
+    menu.setAttribute('aria-label',opened?'收起目录':'展开目录');
+  };
+  const readingSection=location.pathname==='/exam-analysis.html'||page.source?.includes('/考试分析/')
+    ? '/exam-analysis.html'
+    : location.pathname==='/practice.html'||page.source?.includes('/06 真题练习/')
+      ? '/practice.html' : '/knowledge.html';
+  document.querySelector('header nav a[href="'+readingSection+'"]')?.setAttribute('aria-current','location');
   document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();openSearch()}});
   function link(n){const a=E('a',null,n.title);a.href=n.url;if(n.source===navigationSource)a.setAttribute('aria-current','page');return a}
   const sidebar=document.querySelector('#sidebar'), sidebarStateKey='oxfordaqa-sidebar-state-v1';

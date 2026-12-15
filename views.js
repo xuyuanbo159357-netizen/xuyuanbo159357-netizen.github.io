@@ -7,9 +7,91 @@ const paperOptions=rows=>rows.map(p=>`<option value="${p.id}">${esc(p.title)}</o
 export function installExports(){taskButton('[data-export]',async(e,b)=>exportDocument(b.dataset.export,b.dataset.id,b.dataset.kind,b.dataset.format));}
 
 export async function home(){
- const catalog=state.catalog;let tests=[];if(state.user)tests=(await api('/tests')).items.slice(0,5);
- function draw(){main(`<div class="welcome-row"><div>${heading('YOUR PHYSICS STUDIO','知识与练习，连成一体。')}<p class="intro">从知识框架到真题测试，再到错题复习，完整保存学习进度。</p></div><div>${units(state.unit)}</div></div><section class="knowledge-hub"><div class="row between wrap"><div><div class="eyebrow">EXPLORE · UNDERSTAND · PRACTISE</div><h2>先建立联系，再用真题检验</h2><p class="muted" style="margin-top:8px">${state.knowledge.notes.toLocaleString()} 篇中英笔记 · ${state.knowledge.maps} 张知识谱系图 · U1–U4</p></div><a class="btn secondary" href="/knowledge.html">打开完整知识库 ↗</a></div><div class="unit-knowledge-grid">${[1,2,3,4].map(u=>`<a class="unit-knowledge-card" href="${esc(state.knowledge.units[u]?.url||'/knowledge.html')}"><span class="unit-tag">U${u}</span><div><strong>${{1:'力学、材料与原子',2:'电学、波与粒子',3:'场及其影响',4:'能量与能源'}[u]}</strong><small>知识框架 · 概念 · 模型 · 真题解析</small></div><span>↗</span></a>`).join('')}</div><div class="row wrap knowledge-shortcuts"><a href="/maps.html">知识谱系图 →</a><a href="/graph.html">笔记关系图 →</a><a href="/exam-analysis.html">考试分析总览 →</a><a href="/practice.html">浏览真题与答案 →</a></div></section><div class="section-head"><h2>开始测试与组卷</h2><span class="muted">UNIT ${state.unit}</span></div>${state.user?.guest?'<p class="notice guest-notice">当前为游客模式 · 试卷、作答、错题和查词记录保存在此浏览器，清理网站数据后将删除。<a href="#/profile">登录账号 →</a></p>':''}<div class="home-grid"><div><section class="hero"><div class="eyebrow">KNOWLEDGE PRACTICE · UNIT ${state.unit}</div><h2>从一个知识点开始</h2><p>选择你的范围，随机十题。<br>概念、计算、论述，循序练习。</p><a class="btn" href="#/select/normal?unit=${state.unit}">开始知识点测试 <span>→</span></a><div class="orbit"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbit-point"></div></section><div class="grid home-secondary"><a class="card quick-card" href="#/select/concept?unit=${state.unit}">${icon('concept',true)}<div class="grow"><h3>概念考察</h3><p class="muted">Concepts · 精准定义</p></div><span class="arrow">→</span></a><a class="card quick-card" href="#/select/discussion?unit=${state.unit}">${icon('discussion',true)}<div class="grow"><h3>论述练习</h3><p class="muted">Written response · 完整踩点</p></div><span class="arrow">→</span></a></div><a class="card quick-card wide" href="#/select/paper?unit=${state.unit}">${icon('history')}<div class="grow"><h3>历年整卷测试</h3><p class="muted">按年份与考季选择，保留原卷顺序与分值</p></div><span class="arrow">→</span></a><a class="btn rose full" style="margin-top:20px" href="#/select/assemble?unit=${state.unit}">${icon('compose',true)}出一份试卷 · 手选 / 自动组卷<span class="grow"></span>→</a><div class="stat-strip">${[[catalog.papers.length,'套正式试卷'],[catalog.counts.concept,'道概念小问'],[catalog.counts.discussion,'道论述小问']].map(([n,label])=>`<div class="stat"><div class="count">${n}</div><div class="muted">${label}</div></div>`).join('')}</div></div><aside class="study-aside"><div class="eyebrow">LEARNING SPACE</div><h3>让学习有迹可循</h3><p class="muted">作答、错题、查词和复习，都在自己的学习空间中。</p><div class="unit-panel">${link('wrong','打开我的错题库','btn soft full')}</div><div class="aside-caption">TEACH & FOLLOW THROUGH</div><a class="mini-link" href="#/teacher">教师管理 · 学生与教室 <span>→</span></a><a class="mini-link" href="#/papers">查看试卷与教室作业 <span>→</span></a><div class="divider"></div><p class="muted">题目沿用原知识库分类，整卷不含样卷。所有试卷与答案按原分值保留。</p></aside></div><section><div class="section-head"><h2>最近的答题卡</h2>${link('profile','查看全部 →','text-button')}</div><div class="card">${tests.length?tests.map((t,i)=>`<div class="activity-row"><span class="quick-number">0${i+1}</span><div class="grow"><a href="${testLink(t)}">${esc(t.title)}</a><div class="muted">${date(t.created)}</div></div><span class="badge ${t.status==='graded'?'rose':''}">${statuses[t.status]}</span><a href="${testLink(t)}" class="text-button">${t.status==='draft'?'继续作答':'查看'} →</a></div>`).join(''):empty(state.user?'完成练习后，答题卡会保存在这里。':'登录后，可以保存答题卡、个人错题和查词记录。')}</div></section>`);}
- draw();on('click','[data-unit]',(e,b)=>{state.unit=Number(b.dataset.unit);draw();});
+ const tests=state.user?(await api('/tests')).items.slice(0,5):[];
+ const courses=[
+  [1,'力学、材料与原子','测量、运动、能量与粒子'],
+  [2,'电学、波与粒子','电路、振动、光与量子'],
+  [3,'场及其影响','圆周运动、引力场、电场与磁场'],
+  [4,'能量与能源','热学、核能和能源系统'],
+  [5,'实验与数据分析','实验方法、不确定度和数据处理'],
+ ];
+ const exercises=[
+  ['normal','concept','知识点测试','按范围抽题，练习概念和计算'],
+  ['concept','concept','概念考察','练习术语与定义'],
+  ['discussion','discussion','论述练习','按评分点组织解释'],
+  ['paper','history','历年整卷','按年份与考季作答'],
+  ['assemble','compose','组卷系统','手选或自动生成试卷'],
+ ];
+ function draw(){
+  const examUrl=mode=>`#/select/${mode}?unit=${state.unit}`;
+  const courseTiles=courses.map(([unit,title,detail])=>{
+   const url=state.knowledge.units[unit]?.url||(unit===5?'/notes/87a8f3b0b8c47a24a8.html':'/knowledge.html');
+   return `<a class="studio-unit studio-unit-${unit}" href="${esc(url)}">
+     <span class="studio-unit-code">U${unit}</span>
+     <h3>${title}</h3><p>${detail}</p><span class="studio-arrow" aria-hidden="true">↗</span>
+   </a>`;
+  }).join('');
+  const practiceTiles=exercises.map(([mode,symbol,title,detail])=>`<a class="studio-practice-card" href="${examUrl(mode)}">
+     ${icon(symbol,true)}<h3>${title}</h3><p>${detail}</p><span class="studio-arrow" aria-hidden="true">↗</span>
+   </a>`).join('');
+  const recent=tests.map(t=>`<div class="activity-row">
+    <div class="grow"><a href="${testLink(t)}">${esc(t.title)}</a><div class="muted">${date(t.created)}</div></div>
+    <span class="badge ${t.status==='graded'?'rose':''}">${statuses[t.status]}</span>
+    <a href="${testLink(t)}" class="text-button">${t.status==='draft'?'继续作答':'查看'} →</a>
+  </div>`).join('');
+  main(`<div class="studio-home">
+    <section class="studio-cover" aria-labelledby="studio-title">
+      <div class="studio-cover-copy">
+        <p class="studio-kicker">OxfordAQA 9630 · AS / A-Level</p>
+        <h1 id="studio-title">沿考纲学物理<br>用真题检验</h1>
+        <p class="studio-lede">按单元查知识点、理解实验，再用真题巩固。</p>
+        <div class="studio-actions">
+          <a class="btn" href="/knowledge.html">进入知识库 <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="${examUrl('normal')}">开始练习 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="studio-cover-art">
+        <img width="1536" height="1024" src="/media/physics-studio-cover-20261215.jpg" alt="" fetchpriority="high">
+      </div>
+    </section>
+    <section class="studio-section" aria-labelledby="studio-units">
+      <div class="studio-section-head">
+        <h2 id="studio-units">按单元学习</h2>
+        <a href="/knowledge.html">查看考纲目录 ↗</a>
+      </div>
+      <div class="studio-course-grid">${courseTiles}</div>
+      <nav class="studio-resources" aria-label="学习资料">
+        <a href="/maps.html">知识谱系图 ↗</a>
+        <a href="/graph.html">笔记关系图 ↗</a>
+        <a href="/practice.html">真题与答案 ↗</a>
+        <a href="/exam-analysis.html">考试分析总览 ↗</a>
+      </nav>
+    </section>
+    <section class="studio-section" aria-labelledby="studio-practice">
+      <div class="studio-section-head">
+        <h2 id="studio-practice">测试与组卷</h2>
+        <div class="studio-unit-picker" role="group" aria-label="选择练习单元">${units(state.unit)}</div>
+      </div>
+      <div class="studio-practice-grid">${practiceTiles}</div>
+    </section>
+    <section class="studio-section studio-personal" aria-labelledby="studio-recent">
+      <div class="studio-section-head">
+        <h2 id="studio-recent">最近的答题卡</h2>
+        <a href="#/wrong">我的错题库 ↗</a>
+      </div>
+      <div class="card studio-recent">
+        ${recent||empty(state.user?'完成练习后，答题卡会显示在这里。':'登录后可以保存答题卡。')}
+      </div>
+      ${state.user?.guest?'<p class="studio-guest">游客记录保存在当前浏览器。<a href="#/profile">登录账号 →</a></p>':''}
+    </section>
+  </div>`);
+ }
+ draw();
+ on('click','[data-unit]',(_,button)=>{
+  state.unit=Number(button.dataset.unit);
+  draw();
+  $('button[data-unit="'+state.unit+'"]')?.focus({preventScroll:true});
+ });
 }
 
 export async function selection(mode='normal',params=new URLSearchParams()){
