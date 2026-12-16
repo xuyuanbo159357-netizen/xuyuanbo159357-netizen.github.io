@@ -26,8 +26,8 @@ body.physics-knowledge mjx-container[display="true"] { display:block;margin:1.1e
   --ink: #24211d;
   --muted: #655e54;
   --line: #cec5b7;
-  --paper: #fffcf6;
-  --back: #f5f1e8;
+  --paper: #fff;
+  --back: #f3f4f6;
   --accent: #234e67;
   --light: #ffe8a8;
 }
@@ -47,7 +47,7 @@ header nav button, #menu { border-radius: 3px; }
   font-weight: 700;
 }
 #navigation a { color: var(--ink); }
-#navigation a[aria-current] { background: var(--light); color: var(--ink); border-left: 3px solid #ab7611; }
+#navigation a[aria-current] { background: #b64a24; color: #fff; border-left: 3px solid #913b1d; }
 #navigation summary { color: var(--ink); }
 #navigation details[data-nav-folder^="collection:"] > summary { font-weight: 700; }
 #navigation .syllabus-heading > summary { color: #28465a; }

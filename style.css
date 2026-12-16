@@ -13,8 +13,8 @@
 @media(min-width:781px){.builder-layout>.sticky{max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}}
 
 :root {
-  --paper: #f5f1e8;
-  --white: #fffcf6;
+  --paper: #f3f4f6;
+  --white: #fff;
   --ink: #24211d;
   --muted: #605b52;
   --line: #cbc3b6;
@@ -43,7 +43,7 @@ summary:focus-visible {
 
 .sidebar, .topbar, .mobile-bottom { background: var(--white); }
 .sidebar .brand-symbol {
-  background: var(--studio-yellow);
+  background: #e5e7eb;
   color: var(--ink);
   border-color: var(--ink);
   border-radius: 3px;
@@ -59,7 +59,9 @@ summary:focus-visible {
   letter-spacing: .08em;
 }
 .sidebar .nav-item { border-radius: 3px; color: var(--ink); }
-.sidebar .nav-item.active { background: var(--studio-yellow); color: var(--ink); }
+.sidebar .nav-item.active { background: #b64a24; color: #fff; }
+.sidebar .nav-item.active img { filter: brightness(0) invert(1); }
+.sidebar .nav-item.active svg { color: inherit; }
 .sidebar-bottom { border-top-color: var(--line); }
 .topbar .crumb { color: var(--muted); }
 .topbar .user-button { border-color: var(--line); border-radius: 3px; }

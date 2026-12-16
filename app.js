@@ -1,5 +1,5 @@
 import {state,$,esc,icon,newPage,main,api,toast,installMedia,confirm,guestUser} from './core.js?v=20261109r3';
-import {home,selection,exam,result,installExports} from './views.js?v=studio-editorial-20261215';
+import {home,selection,exam,result,installExports} from './views.js?v=studio-sidebar-20261216';
 import {papers,wrong,wrongEdit,profile,teacher,student,classroom,assignment,privacy} from './account.js?v=knowledge-prose-20261209';
 
 const navs=[['home','home','学习首页'],['assemble','compose','组卷系统'],['papers','papers','我的试卷'],['wrong','wrong','我的错题库'],['teacher','discussion','教师管理'],['profile','profile','我的账号']];
