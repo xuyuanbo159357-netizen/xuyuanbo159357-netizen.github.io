@@ -8,6 +8,7 @@ const routes = new Set([
 
 function pageName() {
   const path = location.pathname;
+  if (path === '/maps/u1-atlas.html') return 'maps';
   if (path === '/' || path === '/index.html') {
     const route = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
     return routes.has(route) ? route : 'home';
