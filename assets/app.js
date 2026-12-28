@@ -1,4 +1,5 @@
 (() => {
+  import('/assets/traffic.js').catch(() => {});
   const page=JSON.parse(document.querySelector('#page-data').textContent);
   const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
   const dialog=document.querySelector('#search-dialog'), input=document.querySelector('#search-input');
